@@ -169,3 +169,38 @@ textarea {
         grid-template-columns: 1fr;
     }
 }
+
+.formulario-registro {
+    width: min(100% - 32px, 480px);
+    margin: 50px auto;
+    padding: 32px;
+    border-radius: 20px;
+    background: white;
+}
+
+.formulario-registro h1 {
+    margin-top: 0;
+    color: var(--oscuro);
+}
+
+.formulario-registro form {
+    display: grid;
+    gap: 12px;
+}
+
+.formulario-registro label {
+    font-weight: bold;
+}
+
+.formulario-registro input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--oscuro);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.formulario-registro button {
+    justify-self: start;
+    cursor: pointer;
+}

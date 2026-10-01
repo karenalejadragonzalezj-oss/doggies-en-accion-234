@@ -11,6 +11,7 @@
         <a class="logo" href="#inicio">🐾 Doggies en Acción 234</a>
 
         <nav aria-label="Navegación principal">
+            <a href="registro.php">Crear cuenta</a>
             <a href="#perritos">Perritos</a>
             <a href="#proceso">Proceso</a>
             <a href="#donar">Donar</a>

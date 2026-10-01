@@ -48,43 +48,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>Crear cuenta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear cuenta | Doggies en Acción 234</title>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <h1>Crear cuenta</h1>
+    <main class="formulario-registro">
+        <h1>Crear cuenta</h1>
 
-    <form method="post">
-        <label>
-            Nombre:
-            <input type="text" name="nombre" required>
-        </label>
+        <form method="post">
+            <label for="nombre">Nombre:</label>
+            <input id="nombre" type="text" name="nombre" required>
 
-        <br>
+            <label for="correo">Correo:</label>
+            <input id="correo" type="email" name="correo" required>
 
-        <label>
-            Correo:
-            <input type="email" name="correo" required>
-        </label>
+            <label for="contrasena">Contraseña:</label>
+            <input id="contrasena" type="password" name="contrasena"
+                   required minlength="8">
 
-        <br>
+            <label for="confirmacion">Confirma la contraseña:</label>
+            <input id="confirmacion" type="password" name="confirmacion"
+                   required minlength="8">
 
-        <label>
-            Contraseña:
-            <input type="password" name="contrasena" required minlength="8">
-        </label>
+            <button class="boton" type="submit">Registrarme</button>
+        </form>
 
-        <br>
-
-        <label>
-            Confirma la contraseña:
-            <input type="password" name="confirmacion" required minlength="8">
-        </label>
-
-        <br>
-
-        <button type="submit">Registrarme</button>
-    </form>
-
-    <p><?= htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') ?></p>
+        <p><?= htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') ?></p>
+    </main>
 </body>
 </html>
