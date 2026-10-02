@@ -30,6 +30,9 @@
                 <p>
                     Conoce a los perritos que buscan un hogar y descubre
                     cómo puedes ayudar.
+                    En Doggies en Accion 234, nos decidimos a crear un espacio para que los perritos que
+                    necesitan un hogar puedan encontrarlo y para que la comunidad pueda ayudar a estos
+                    pequeños amigos.
                 </p>
                 <a class="boton" href="#perritos">Ver perritos</a>
                 <a class="boton boton-secundario" href="#donar">Quiero donar</a>
