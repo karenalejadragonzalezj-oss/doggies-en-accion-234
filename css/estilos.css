@@ -17,6 +17,7 @@ body {
     background: var(--crema);
     color: var(--oscuro);
     font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
 .encabezado {
@@ -25,7 +26,7 @@ body {
     justify-content: space-between;
     gap: 20px;
     padding: 18px 6%;
-    background: white;
+    background: var(--crema);
 }
 
 .logo {
@@ -36,6 +37,7 @@ body {
 
 nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 18px;
 }
 
@@ -45,21 +47,28 @@ nav a,
     text-decoration: none;
 }
 
+nav a:hover,
+.tarjeta a:hover {
+    color: var(--turquesa);
+}
+
 .boton {
     display: inline-block;
     padding: 12px 18px;
     border: 0;
     border-radius: 24px;
     background: var(--turquesa);
-    color: white;
-    text-decoration: none;
+    color: var(--crema);
+    font: inherit;
     font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .boton-secundario {
+    border: 1px solid var(--oscuro);
     background: transparent;
     color: var(--oscuro);
-    border: 1px solid var(--oscuro);
 }
 
 .portada,
@@ -77,6 +86,7 @@ nav a,
 h1 {
     max-width: 550px;
     font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.1;
 }
 
 .etiqueta {
@@ -84,64 +94,65 @@ h1 {
     font-weight: bold;
 }
 
-.foto-portada,
-.foto-perrito {
-    display: grid;
-    place-items: center;
-    min-height: 180px;
+.foto-portada {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
     border-radius: 22px;
-    background: #e8e5df;
-    color: var(--oscuro);
+    background: var(--turquesa);
 }
 
-.foto-portada {
-    min-height: 320px;
+.foto-portada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .tarjetas {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
     gap: 22px;
 }
 
 .tarjeta {
+    min-width: 0;
+    overflow: hidden;
     padding: 16px;
+    border: 1px solid var(--turquesa);
     border-radius: 18px;
-    background: white;
+    background: var(--crema);
+}
+
+.foto-perrito {
+    display: block;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    padding: 0;
+    border-radius: 14px;
+    background: var(--turquesa);
+}
+
+.foto-perrito img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .bloque {
     margin: 20px 6%;
+    border: 1px solid var(--turquesa);
     border-radius: 20px;
-    background: white;
+    background: var(--crema);
     text-align: center;
-}
-
-footer {
-    padding: 25px;
-    text-align: center;
-}
-
-@media (max-width: 700px) {
-    .encabezado,
-    nav {
-        flex-wrap: wrap;
-    }
-
-    .portada,
-    .tarjetas {
-        grid-template-columns: 1fr;
-    }
-
-    .portada,
-    .seccion {
-        padding: 35px 6%;
-    }
 }
 
 .requisitos {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -161,21 +172,18 @@ textarea {
     padding: 12px;
     border: 1px solid var(--oscuro);
     border-radius: 8px;
+    background: var(--crema);
+    color: var(--oscuro);
     font: inherit;
 }
 
-@media (max-width: 700px) {
-    .requisitos {
-        grid-template-columns: 1fr;
-    }
-}
-
 .formulario-registro {
-    width: min(100% - 32px, 480px);
+    width: min(480px, calc(100% - 32px));
     margin: 50px auto;
     padding: 32px;
+    border: 1px solid var(--turquesa);
     border-radius: 20px;
-    background: white;
+    background: var(--crema);
 }
 
 .formulario-registro h1 {
@@ -192,15 +200,41 @@ textarea {
     font-weight: bold;
 }
 
-.formulario-registro input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--oscuro);
-    border-radius: 8px;
-    font: inherit;
-}
-
 .formulario-registro button {
     justify-self: start;
-    cursor: pointer;
+    margin-top: 8px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .encabezado {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    .portada,
+    .tarjetas,
+    .requisitos {
+        grid-template-columns: 1fr;
+    }
+
+    .portada,
+    .seccion {
+        padding: 35px 6%;
+    }
+
+    .foto-portada {
+        height: 260px;
+    }
+
+    .bloque {
+        margin: 16px 4%;
+    }
 }

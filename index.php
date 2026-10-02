@@ -1,11 +1,12 @@
-<!doctype html>
+<!<!doctype html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doggies en Acción 234</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
+
 <body>
     <header class="encabezado">
         <a class="logo" href="#inicio">🐾 Doggies en Acción 234</a>
@@ -34,8 +35,8 @@
                 <a class="boton boton-secundario" href="#donar">Quiero donar</a>
             </div>
 
-            <div class="foto-portada" role="img" aria-label="Espacio para foto de un perrito">
-                Aquí irá la foto principal
+            <div class="foto-portada">
+                <img src="img/portada.jpg" alt="Perrito de Doggies en Acción 234">
             </div>
         </section>
 
@@ -45,23 +46,47 @@
 
             <div class="tarjetas">
                 <article class="tarjeta">
-                    <div class="foto-perrito">Foto de Kira</div>
-                    <h3>Kira</h3>
-                    <p>Cachorra · Hembra · Juguetona</p>
+                    <div class="foto-perrito">
+                        <img src="img/pinto.jpg" alt="Pinto">
+                    </div>
+                    <h3>Pinto</h3>
+                    <p>Conoce a Pinto y pregunta al comité por su historia.</p>
                     <a href="adopcion.php">Conocer más</a>
                 </article>
 
                 <article class="tarjeta">
-                    <div class="foto-perrito">Foto de Bruno</div>
-                    <h3>Bruno</h3>
-                    <p>Adulto · Macho · Tranquilo</p>
+                    <div class="foto-perrito">
+                        <img src="img/guero.jpg" alt="Güero">
+                    </div>
+                    <h3>Güero</h3>
+                    <p>Conoce a Güero y pregunta al comité por su historia.</p>
                     <a href="adopcion.php">Conocer más</a>
                 </article>
 
                 <article class="tarjeta">
-                    <div class="foto-perrito">Foto de Rocco</div>
-                    <h3>Rocco</h3>
-                    <p>Joven · Macho · Cariñoso</p>
+                    <div class="foto-perrito">
+                        <img src="img/cafecito.jpg" alt="Cafecito">
+                    </div>
+                    <h3>Cafecito</h3>
+                    <p>Conoce a Cafecito y pregunta al comité por su historia.</p>
+                    <a href="adopcion.php">Conocer más</a>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="foto-perrito">
+                        <img src="img/mazapan.jpg" alt="Mazapán">
+                    </div>
+                    <h3>Mazapán</h3>
+                    <p>Conoce a Mazapán y pregunta al comité por su historia.</p>
+                    <a href="adopcion.php">Conocer más</a>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="foto-perrito">
+                        <img src="img/nose.jpg" alt="Nose">
+                    </div>
+                    <h3>Nose</h3>
+                    <p>Conoce a Nose y pregunta al comité por su historia.</p>
                     <a href="adopcion.php">Conocer más</a>
                 </article>
             </div>
@@ -69,7 +94,11 @@
 
         <section class="seccion bloque" id="proceso">
             <h2>¿Cómo adoptar?</h2>
-            <p>1. Completa la solicitud · 2. Platicamos contigo · 3. Conoce a tu nuevo amigo</p>
+            <p>
+                1. Completa la solicitud ·
+                2. Platicamos contigo ·
+                3. Conoce a tu nuevo amigo
+            </p>
             <a class="boton" href="adopcion.php">Iniciar solicitud</a>
         </section>
 
