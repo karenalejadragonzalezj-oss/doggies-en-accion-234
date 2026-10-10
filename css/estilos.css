@@ -2,6 +2,13 @@
     --turquesa: #2db8d0;
     --crema: #faf9f6;
     --oscuro: #292929;
+
+    /* Colores adicionales para los formularios */
+    --turquesa-hover: #2099af;
+    --borde: #deded9;
+    --texto-secundario: #6b6b6b;
+    --blanco: #ffffff;
+    --sombra: 0 12px 35px rgba(41, 41, 41, 0.09);
 }
 
 * {
@@ -45,11 +52,12 @@ nav a,
 .tarjeta a {
     color: var(--oscuro);
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 nav a:hover,
 .tarjeta a:hover {
-    color: var(--turquesa);
+    color: var(--turquesa-hover);
 }
 
 .boton {
@@ -63,12 +71,39 @@ nav a:hover,
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
+    text-align: center;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.boton:hover {
+    background: var(--turquesa-hover);
+    box-shadow: 0 5px 14px rgba(45, 184, 208, 0.22);
+    transform: translateY(-2px);
+}
+
+.boton:active {
+    transform: translateY(0);
+}
+
+.boton:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--turquesa-hover);
+    outline-offset: 3px;
 }
 
 .boton-secundario {
     border: 1px solid var(--oscuro);
     background: transparent;
     color: var(--oscuro);
+}
+
+.boton-secundario:hover {
+    border-color: var(--turquesa);
+    background: var(--turquesa);
+    color: var(--blanco);
 }
 
 .portada,
@@ -90,7 +125,7 @@ h1 {
 }
 
 .etiqueta {
-    color: var(--turquesa);
+    color: var(--turquesa-hover);
     font-weight: bold;
 }
 
@@ -109,6 +144,7 @@ h1 {
     object-fit: cover;
 }
 
+/* TARJETAS */
 .tarjetas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -123,6 +159,14 @@ h1 {
     border: 1px solid var(--turquesa);
     border-radius: 18px;
     background: var(--crema);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
 }
 
 .foto-perrito {
@@ -140,10 +184,16 @@ h1 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta:hover .foto-perrito img {
+    transform: scale(1.04);
 }
 
 .bloque {
     margin: 20px 6%;
+    padding: 25px;
     border: 1px solid var(--turquesa);
     border-radius: 20px;
     background: var(--crema);
@@ -169,40 +219,139 @@ form {
 input,
 textarea {
     width: 100%;
+    min-width: 0;
     padding: 12px;
     border: 1px solid var(--oscuro);
     border-radius: 8px;
     background: var(--crema);
     color: var(--oscuro);
     font: inherit;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--turquesa);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(45, 184, 208, 0.15);
 }
 
 .formulario-registro {
-    width: min(480px, calc(100% - 32px));
+    width: min(460px, calc(100% - 32px));
     margin: 50px auto;
-    padding: 32px;
-    border: 1px solid var(--turquesa);
-    border-radius: 20px;
-    background: var(--crema);
+    padding: 35px;
+    border: 1px solid rgba(45, 184, 208, 0.45);
+    border-radius: 22px;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+    animation: aparecer 0.45s ease;
 }
 
 .formulario-registro h1 {
-    margin-top: 0;
+    max-width: none;
+    margin: 0 0 12px;
     color: var(--oscuro);
+    font-size: clamp(1.8rem, 5vw, 2.3rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.subtitulo {
+    margin: 0 0 25px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.icono-perro {
+    display: block;
+    margin: 0 auto 12px;
+    font-size: 45px;
+    line-height: 1.3;
+    text-align: center;
 }
 
 .formulario-registro form {
     display: grid;
-    gap: 12px;
+    gap: 10px;
 }
 
 .formulario-registro label {
+    margin-top: 8px;
+    color: var(--oscuro);
+    font-size: 14px;
     font-weight: bold;
 }
 
-.formulario-registro button {
-    justify-self: start;
-    margin-top: 8px;
+.formulario-registro input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #fdfdfc;
+    color: var(--oscuro);
+    font-size: 15px;
+}
+
+.formulario-registro input:hover {
+    border-color: #a7dce4;
+}
+
+.formulario-registro input:focus {
+    border-color: var(--turquesa);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(45, 184, 208, 0.15);
+}
+
+/* Botón del formulario */
+.formulario-registro button.boton {
+    width: 100%;
+    justify-self: stretch;
+    margin-top: 15px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--turquesa);
+    color: var(--blanco);
+    font-size: 15px;
+}
+
+.formulario-registro button.boton:hover {
+    background: var(--turquesa-hover);
+}
+
+/* Mensajes del sistema */
+.mensaje {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    border: 1px solid #a7dce4;
+    border-radius: 10px;
+    background: #eefbfc;
+    color: #205966;
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.texto-enlace {
+    margin: 22px 0 0;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.enlace {
+    color: #16879b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.enlace:hover {
+    color: var(--turquesa-hover);
+    text-decoration: underline;
 }
 
 footer {
@@ -210,13 +359,42 @@ footer {
     text-align: center;
 }
 
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .portada {
+        gap: 25px;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .formulario-registro {
+        margin: 35px auto;
+    }
+}
+
+/* CELULARES */
 @media (max-width: 700px) {
     .encabezado {
         flex-wrap: wrap;
+        padding: 16px 5%;
     }
 
     nav {
         width: 100%;
+        gap: 12px;
     }
 
     .portada,
@@ -236,5 +414,55 @@ footer {
 
     .bloque {
         margin: 16px 4%;
+        padding: 20px;
+    }
+
+    .tarjeta {
+        padding: 14px;
+    }
+
+    .formulario-registro {
+        width: min(100%, 460px);
+        margin: 20px auto;
+        padding: 28px 22px;
+        border-radius: 18px;
+    }
+
+    .formulario-registro h1 {
+        font-size: 1.9rem;
+    }
+
+    .formulario-registro input {
+        padding: 13px 12px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .formulario-registro {
+        padding: 24px 17px;
+    }
+
+    .formulario-registro h1 {
+        font-size: 1.7rem;
+    }
+
+    .icono-perro {
+        font-size: 38px;
+    }
+
+    .boton {
+        padding: 11px 14px;
+    }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
