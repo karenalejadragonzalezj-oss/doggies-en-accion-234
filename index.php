@@ -17,6 +17,7 @@
             <a href="#proceso">Proceso</a>
             <a href="#donar">Donar</a>
             <a href="#comentarios">Comentarios</a>
+            <a href="perros.php">Buscar Perritos</a>
         </nav>
 
         <a class="boton" href="adopcion.php">Quiero adoptar</a>
