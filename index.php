@@ -8,6 +8,52 @@ $consulta = $pdo->query(
      ORDER BY creado_en DESC, id_perro DESC"
 );
 $perrosDisponibles = $consulta->fetchAll(PDO::FETCH_ASSOC);
+$mostrarPerritosDestacados = count($perrosDisponibles) === 0;
+
+if ($mostrarPerritosDestacados) {
+    $perrosDisponibles = [
+        [
+            'nombre' => 'Pepe',
+            'edad' => null,
+            'sexo' => 'Macho',
+            'tamano' => 'Grande',
+            'foto' => 'img/pinto.jpg',
+            'historia' => null,
+        ],
+        [
+            'nombre' => 'Güero',
+            'edad' => null,
+            'sexo' => 'Macho',
+            'tamano' => 'Grande',
+            'foto' => 'img/guero.jpg',
+            'historia' => null,
+        ],
+        [
+            'nombre' => 'Cafecito',
+            'edad' => null,
+            'sexo' => 'Macho',
+            'tamano' => 'Grande',
+            'foto' => 'img/cafecito.jpg',
+            'historia' => null,
+        ],
+        [
+            'nombre' => 'Mazapán',
+            'edad' => null,
+            'sexo' => 'Hembra',
+            'tamano' => 'Mediano',
+            'foto' => 'img/mazapan.jpg',
+            'historia' => null,
+        ],
+        [
+            'nombre' => 'Bambi',
+            'edad' => null,
+            'sexo' => 'Macho',
+            'tamano' => 'Mediano',
+            'foto' => 'img/nose.jpg',
+            'historia' => null,
+        ],
+    ];
+}
 ?>
 <!doctype html>
 <html lang="es">
@@ -59,10 +105,10 @@ $perrosDisponibles = $consulta->fetchAll(PDO::FETCH_ASSOC);
             <p class="etiqueta">Adopción responsable</p>
             <h2>Perritos que buscan un hogar</h2>
 
-            <?php if (!$perrosDisponibles): ?>
-                <p class="mensaje">Por el momento no hay perritos disponibles para adopción.</p>
-            <?php else: ?>
-                <div class="tarjetas">
+            <?php if ($mostrarPerritosDestacados): ?>
+                <p class="mensaje">Mostramos nuestros perritos destacados. Al agregar perritos disponibles en la base de datos, aparecerán aquí automáticamente.</p>
+            <?php endif; ?>
+            <div class="tarjetas">
                     <?php foreach ($perrosDisponibles as $perro): ?>
                         <?php
                         $foto = $perro['foto'] ?? '';
@@ -105,8 +151,7 @@ $perrosDisponibles = $consulta->fetchAll(PDO::FETCH_ASSOC);
                             <a class="boton" href="adopcion.php">Quiero adoptar</a>
                         </article>
                     <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
+            </div>
             <p><a class="boton boton-secundario" href="perros.php">Ver y buscar perritos</a></p>
         </section>
 
