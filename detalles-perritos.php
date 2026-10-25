@@ -4,51 +4,51 @@ $perritos = [
         "nombre" => "Pinto",
         "imagen" => "img/pinto.jpg",
         "historia" => "Agrega aquí la historia de Pinto.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
+        "edad" => "4 años.",
+        "tamaño" => "Grande.",
+        "personalidad" => "extremadamente happy.",
+        "salud" => "Actualmente pinto cuenta con una salud excelente.",
+        "hogar" => "una casa con almenos un patio mediano ."
     ],
     "guero" => [
         "nombre" => "Güero",
         "imagen" => "img/guero.jpg",
         "historia" => "Agrega aquí la historia de Güero.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
+        "edad" => "3 años.",
+        "tamaño" => "Grande.",
+        "personalidad" => "Muy tranquilo.",
+        "salud" => "Actualmente güero cuenta con una salud excelente.",
+        "hogar" => "Casa con almenos un patio mediano."
     ],
     "cafecito" => [
         "nombre" => "Cafecito",
         "imagen" => "img/cafecito.jpg",
         "historia" => "Agrega aquí la historia de Cafecito.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
+        "edad" => "4 años.",
+        "tamaño" => "Grande.",
+        "personalidad" => "Muy serio.",
+        "salud" => "Cuenta con una salud excelente.",
+        "hogar" => "Una casa con almenos un patio grande."
     ],
     "mazapan" => [
         "nombre" => "Mazapán",
         "imagen" => "img/mazapan.jpg",
         "historia" => "Agrega aquí la historia de Mazapán.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
+        "edad" => "3 años.",
+        "tamaño" => "Mediano.",
+        "personalidad" => "muy juegueton.",
+        "salud" => "Actualmente cuenta con una salud excelente.",
+        "hogar" => "Casa normal almenos con un patio pequeño."
     ],
     "nose" => [
         "nombre" => "Nose",
         "imagen" => "img/nose.jpg",
         "historia" => "Agrega aquí la historia de Nose.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
+        "edad" => "2 años.",
+        "tamaño" => "Mediana.",
+        "personalidad" => "Muy tranquila.",
+        "salud" => "Actualmente cuenta con una salud excelente.",
+        "hogar" => "Casa mediana con almenos un patio mediano."
     ]
 ];
 
