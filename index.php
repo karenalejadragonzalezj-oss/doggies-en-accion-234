@@ -1,109 +1,120 @@
-<?php
-$perritos = [
-    "pinto" => [
-        "nombre" => "Pinto",
-        "imagen" => "img/pinto.jpg",
-        "historia" => "Agrega aquí la historia de Pinto.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
-    ],
-    "guero" => [
-        "nombre" => "Güero",
-        "imagen" => "img/guero.jpg",
-        "historia" => "Agrega aquí la historia de Güero.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
-    ],
-    "cafecito" => [
-        "nombre" => "Cafecito",
-        "imagen" => "img/cafecito.jpg",
-        "historia" => "Agrega aquí la historia de Cafecito.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
-    ],
-    "mazapan" => [
-        "nombre" => "Mazapán",
-        "imagen" => "img/mazapan.jpg",
-        "historia" => "Agrega aquí la historia de Mazapán.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
-    ],
-    "nose" => [
-        "nombre" => "Nose",
-        "imagen" => "img/nose.jpg",
-        "historia" => "Agrega aquí la historia de Nose.",
-        "edad" => "Agrega aquí su edad.",
-        "tamaño" => "Agrega aquí su tamaño.",
-        "personalidad" => "Describe aquí su personalidad.",
-        "salud" => "Agrega aquí información sobre su salud y cuidados.",
-        "hogar" => "Describe qué tipo de hogar necesita."
-    ]
-];
-
-$id = $_GET["perrito"] ?? "";
-$perrito = $perritos[$id] ?? null;
-
-function escapar($texto) {
-    return htmlspecialchars($texto, ENT_QUOTES, "UTF-8");
-}
-?>
 <!doctype html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <?php echo $perrito ? escapar($perrito["nombre"]) : "Perrito no encontrado"; ?>
-        · Doggies en Acción 234
-    </title>
+    <title>Doggies en Acción 234</title>
     <link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
+
 <body>
     <header class="encabezado">
-        <a class="logo" href="index.php">🐾 Doggies en Acción 234</a>
-        <a class="boton" href="index.php#perritos">Volver a los perritos</a>
+        <a class="logo" href="#inicio">🐾 Doggies en Acción 234</a>
+
+        <nav aria-label="Navegación principal">
+            <a href="registro.php">Crear cuenta</a>
+            <a href="#perritos">Perritos</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#donar">Donar</a>
+            <a href="#comentarios">Comentarios</a>
+            <a href="perros.php">Buscar Perritos</a>
+        </nav>
+
+        <a class="boton" href="adopcion.php">Quiero adoptar</a>
     </header>
 
     <main>
-        <section class="seccion">
-            <?php if ($perrito): ?>
-                <p class="etiqueta">Adopción responsable</p>
-                <h1>Conoce a <?php echo escapar($perrito["nombre"]); ?></h1>
+        <section class="portada" id="inicio">
+            <div>
+                <p class="etiqueta">Huellitas de Luz · CBTis 234</p>
+                <h1>Encuentra a tu compañero de vida</h1>
+                <p>
+                    Conoce a los perritos que buscan un hogar y descubre
+                    cómo puedes ayudar.
+                    En Doggies en Accion 234, nos decidimos a crear un espacio para que los perritos que
+                    necesitan un hogar puedan encontrarlo y para que la comunidad pueda ayudar a estos
+                    pequeños amigos.
+                </p>
+                <a class="boton" href="#perritos">Ver perritos</a>
+                <a class="boton boton-secundario" href="#donar">Quiero donar</a>
+            </div>
+
+            <div class="foto-portada">
+                <img src="img/portada.jpg" alt="Perrito de Doggies en Acción 234">
+            </div>
+        </section>
+
+        <section class="seccion" id="perritos">
+            <p class="etiqueta">Adopción responsable</p>
+            <h2>Perritos que buscan un hogar</h2>
+
+            <div class="tarjetas">
+                <article class="tarjeta">
+                    <div class="foto-perrito">
+                        <img src="img/pinto.jpg" alt="Pinto">
+                    </div>
+                    <h3>Pinto</h3>
+                    <p>Conoce a Pinto y pregunta al comité por su historia.</p>
+                    <a class="boton" href="detalles-perritos.php?perrito=pinto" target="_blank" rel="noopener">Conocer más</a>
+                </article>
 
                 <article class="tarjeta">
                     <div class="foto-perrito">
-                        <img
-                            src="<?php echo escapar($perrito["imagen"]); ?>"
-                            alt="<?php echo escapar($perrito["nombre"]); ?>"
-                        >
+                        <img src="img/guero.jpg" alt="Güero">
                     </div>
-
-                    <p><strong>Su historia:</strong> <?php echo escapar($perrito["historia"]); ?></p>
-                    <p><strong>Edad:</strong> <?php echo escapar($perrito["edad"]); ?></p>
-                    <p><strong>Tamaño:</strong> <?php echo escapar($perrito["tamaño"]); ?></p>
-                    <p><strong>Personalidad:</strong> <?php echo escapar($perrito["personalidad"]); ?></p>
-                    <p><strong>Salud y cuidados:</strong> <?php echo escapar($perrito["salud"]); ?></p>
-                    <p><strong>Hogar que necesita:</strong> <?php echo escapar($perrito["hogar"]); ?></p>
-
-                    <a class="boton" href="adopcion.php">Quiero adoptar</a>
+                    <h3>Güero</h3>
+                    <p>Conoce a Güero y pregunta al comité por su historia.</p>
+                    <a class="boton" href="detalles-perritos.php?perrito=guero" target="_blank" rel="noopener">Conocer más</a>
                 </article>
-            <?php else: ?>
-                <h1>No encontramos a ese perrito</h1>
-                <p>Vuelve a la lista y selecciona uno de nuestros perritos.</p>
-                <a class="boton" href="index.php#perritos">Ver perritos</a>
-            <?php endif; ?>
+
+                <article class="tarjeta">
+                    <div class="foto-perrito">
+                        <img src="img/cafecito.jpg" alt="Cafecito">
+                    </div>
+                    <h3>Cafecito</h3>
+                    <p>Conoce a Cafecito y pregunta al comité por su historia.</p>
+                    <a class="boton" href="detalles-perritos.php?perrito=cafecito" target="_blank" rel="noopener">Conocer más</a>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="foto-perrito">
+                        <img src="img/mazapan.jpg" alt="Mazapán">
+                    </div>
+                    <h3>Mazapán</h3>
+                    <p>Conoce a Mazapán y pregunta al comité por su historia.</p>
+                    <a class="boton" href="detalles-perritos.php?perrito=mazapan" target="_blank" rel="noopener">Conocer más</a>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="foto-perrito">
+                        <img src="img/nose.jpg" alt="Nose">
+                    </div>
+                    <h3>Nose</h3>
+                    <p>Conoce a Nose y pregunta al comité por su historia.</p>
+                    <a class="boton" href="detalles-perritos.php?perrito=nose" target="_blank" rel="noopener">Conocer más</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion bloque" id="proceso">
+            <h2>¿Cómo adoptar?</h2>
+            <p>
+                1. Completa la solicitud ·
+                2. Platicamos contigo ·
+                3. Conoce a tu nuevo amigo
+            </p>
+            <a class="boton" href="adopcion.php">Iniciar solicitud</a>
+        </section>
+
+        <section class="seccion bloque" id="donar">
+            <h2>También puedes ayudar</h2>
+            <p>Apoya con alimento, medicinas o artículos para nuestros perritos.</p>
+            <a class="boton" href="mailto:contacto@ejemplo.com">Quiero colaborar</a>
+        </section>
+
+        <section class="seccion bloque" id="comentarios">
+            <h2>Comentarios de la comunidad</h2>
+            <p>Pronto compartiremos aquí historias de adopción y apoyo.</p>
         </section>
     </main>
 
