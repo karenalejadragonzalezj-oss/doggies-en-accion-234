@@ -1,4 +1,4 @@
-<!<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -55,7 +55,7 @@
                     </div>
                     <h3>Pinto</h3>
                     <p>Conoce a Pinto y pregunta al comité por su historia.</p>
-                    <a href="adopcion.php">Conocer más</a>
+                    <a class="boton" href="detalles-perritos.php?perrito=pinto" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
                 <article class="tarjeta">
@@ -64,7 +64,7 @@
                     </div>
                     <h3>Güero</h3>
                     <p>Conoce a Güero y pregunta al comité por su historia.</p>
-                    <a href="adopcion.php">Conocer más</a>
+                    <a class="boton" href="detalles-perritos.php?perrito=guero" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
                 <article class="tarjeta">
@@ -73,7 +73,7 @@
                     </div>
                     <h3>Cafecito</h3>
                     <p>Conoce a Cafecito y pregunta al comité por su historia.</p>
-                    <a href="adopcion.php">Conocer más</a>
+                    <a class="boton" href="detalles-perritos.php?perrito=cafecito" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
                 <article class="tarjeta">
@@ -82,7 +82,7 @@
                     </div>
                     <h3>Mazapán</h3>
                     <p>Conoce a Mazapán y pregunta al comité por su historia.</p>
-                    <a href="adopcion.php">Conocer más</a>
+                    <a class="boton" href="detalles-perritos.php?perrito=mazapan" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
                 <article class="tarjeta">
@@ -91,7 +91,7 @@
                     </div>
                     <h3>Nose</h3>
                     <p>Conoce a Nose y pregunta al comité por su historia.</p>
-                    <a href="adopcion.php">Conocer más</a>
+                    <a class="boton" href="detalles-perritos.php?perrito=nose" target="_blank" rel="noopener">Conocer más</a>
                 </article>
             </div>
         </section>
