@@ -51,10 +51,15 @@
             <div class="tarjetas">
                 <article class="tarjeta">
                     <div class="foto-perrito">
-                        <img src="img/pinto.jpg" alt="Pinto">
+                        <img src="img/pinto.jpg" alt="Pepe">
                     </div>
-                    <h3>Pinto</h3>
-                    <p>Conoce a Pinto y pregunta al comité por su historia.</p>
+                    <h3>Pepe</h3>
+                    <p>Conoce a Pepe y pregunta al comité por su historia.</p>
+                    <dl class="detalles-perrito">
+                        <dt>Tamaño</dt><dd>Grande</dd>
+                        <dt>Edad</dt><dd>Por confirmar</dd>
+                        <dt>Sexo</dt><dd>Macho</dd>
+                    </dl>
                     <a class="boton" href="detalles-perritos.php?perrito=pinto" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
@@ -64,6 +69,11 @@
                     </div>
                     <h3>Güero</h3>
                     <p>Conoce a Güero y pregunta al comité por su historia.</p>
+                    <dl class="detalles-perrito">
+                        <dt>Tamaño</dt><dd>Grande</dd>
+                        <dt>Edad</dt><dd>Por confirmar</dd>
+                        <dt>Sexo</dt><dd>Macho</dd>
+                    </dl>
                     <a class="boton" href="detalles-perritos.php?perrito=guero" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
@@ -73,6 +83,11 @@
                     </div>
                     <h3>Cafecito</h3>
                     <p>Conoce a Cafecito y pregunta al comité por su historia.</p>
+                    <dl class="detalles-perrito">
+                        <dt>Tamaño</dt><dd>Grande</dd>
+                        <dt>Edad</dt><dd>Por confirmar</dd>
+                        <dt>Sexo</dt><dd>Macho</dd>
+                    </dl>
                     <a class="boton" href="detalles-perritos.php?perrito=cafecito" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
@@ -82,15 +97,25 @@
                     </div>
                     <h3>Mazapán</h3>
                     <p>Conoce a Mazapán y pregunta al comité por su historia.</p>
+                    <dl class="detalles-perrito">
+                        <dt>Tamaño</dt><dd>Mediano</dd>
+                        <dt>Edad</dt><dd>Por confirmar</dd>
+                        <dt>Sexo</dt><dd>Hembra</dd>
+                    </dl>
                     <a class="boton" href="detalles-perritos.php?perrito=mazapan" target="_blank" rel="noopener">Conocer más</a>
                 </article>
 
                 <article class="tarjeta">
                     <div class="foto-perrito">
-                        <img src="img/nose.jpg" alt="Nose">
+                        <img src="img/nose.jpg" alt="Bambi">
                     </div>
-                    <h3>Nose</h3>
-                    <p>Conoce a Nose y pregunta al comité por su historia.</p>
+                    <h3>Bambi</h3>
+                    <p>Conoce a Bambi y pregunta al comité por su historia.</p>
+                    <dl class="detalles-perrito">
+                        <dt>Tamaño</dt><dd>Mediano</dd>
+                        <dt>Edad</dt><dd>Por confirmar</dd>
+                        <dt>Sexo</dt><dd>Macho</dd>
+                    </dl>
                     <a class="boton" href="detalles-perritos.php?perrito=nose" target="_blank" rel="noopener">Conocer más</a>
                 </article>
             </div>

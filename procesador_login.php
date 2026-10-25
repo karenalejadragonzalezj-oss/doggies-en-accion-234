@@ -78,7 +78,7 @@ try {
         $registro['intentos'] = 0;
     }
 
-    $sql = "SELECT id, nombre, contrasena_hash
+    $sql = "SELECT id_usuario AS id, nombre, contrasena_hash
             FROM usuarios
             WHERE correo = :correo";
 

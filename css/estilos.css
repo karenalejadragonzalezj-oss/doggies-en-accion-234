@@ -156,9 +156,9 @@ h1 {
     min-width: 0;
     overflow: hidden;
     padding: 16px;
-    border: 1px solid var(--turquesa);
+    border: 1px solid #b7d8ff;
     border-radius: 18px;
-    background: var(--crema);
+    background: #eaf4ff;
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease;
@@ -189,6 +189,21 @@ h1 {
 
 .tarjeta:hover .foto-perrito img {
     transform: scale(1.04);
+}
+
+.detalles-perrito {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+    margin: 0 0 14px;
+}
+
+.detalles-perrito dt {
+    font-weight: 700;
+}
+
+.detalles-perrito dd {
+    margin: 0;
 }
 
 .bloque {

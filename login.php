@@ -29,7 +29,7 @@
                 Inicia sesión para continuar.
             </p>
 
-            <form method="post" action="procesar_login.php">
+            <form method="post" action="procesador_login.php">
 
                 <label for="correo">Correo electrónico:</label>
                 <input
