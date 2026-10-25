@@ -179,6 +179,13 @@ h1 {
     background: var(--turquesa);
 }
 
+.foto-perrito--sin-foto {
+    display: grid;
+    place-items: center;
+    color: var(--blanco);
+    font-size: 3rem;
+}
+
 .foto-perrito img {
     display: block;
     width: 100%;

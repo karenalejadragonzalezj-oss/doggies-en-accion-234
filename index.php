@@ -1,3 +1,14 @@
+<?php
+require_once __DIR__ . '/conexion.php';
+
+$consulta = $pdo->query(
+    "SELECT id_perro, nombre, edad, sexo, tamano, foto, historia
+     FROM perros
+     WHERE estado = 'Disponible'
+     ORDER BY creado_en DESC, id_perro DESC"
+);
+$perrosDisponibles = $consulta->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!doctype html>
 <html lang="es">
 <head>
@@ -48,77 +59,55 @@
             <p class="etiqueta">Adopción responsable</p>
             <h2>Perritos que buscan un hogar</h2>
 
-            <div class="tarjetas">
-                <article class="tarjeta">
-                    <div class="foto-perrito">
-                        <img src="img/pinto.jpg" alt="Pepe">
-                    </div>
-                    <h3>Pepe</h3>
-                    <p>Conoce a Pepe y pregunta al comité por su historia.</p>
-                    <dl class="detalles-perrito">
-                        <dt>Tamaño</dt><dd>Grande</dd>
-                        <dt>Edad</dt><dd>Por confirmar</dd>
-                        <dt>Sexo</dt><dd>Macho</dd>
-                    </dl>
-                    <a class="boton" href="detalles-perritos.php?perrito=pinto" target="_blank" rel="noopener">Conocer más</a>
-                </article>
+            <?php if (!$perrosDisponibles): ?>
+                <p class="mensaje">Por el momento no hay perritos disponibles para adopción.</p>
+            <?php else: ?>
+                <div class="tarjetas">
+                    <?php foreach ($perrosDisponibles as $perro): ?>
+                        <?php
+                        $foto = $perro['foto'] ?? '';
+                        $fotoValida = is_string($foto)
+                            && preg_match('/\A(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp|gif)\z/i', $foto) === 1;
+                        ?>
+                        <article class="tarjeta">
+                            <?php if ($fotoValida): ?>
+                                <div class="foto-perrito">
+                                    <img
+                                        src="<?= htmlspecialchars($foto, ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="Foto de <?= htmlspecialchars($perro['nombre'], ENT_QUOTES, 'UTF-8') ?>"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            <?php else: ?>
+                                <div class="foto-perrito foto-perrito--sin-foto" aria-label="Sin foto">
+                                    🐾
+                                </div>
+                            <?php endif; ?>
 
-                <article class="tarjeta">
-                    <div class="foto-perrito">
-                        <img src="img/guero.jpg" alt="Güero">
-                    </div>
-                    <h3>Güero</h3>
-                    <p>Conoce a Güero y pregunta al comité por su historia.</p>
-                    <dl class="detalles-perrito">
-                        <dt>Tamaño</dt><dd>Grande</dd>
-                        <dt>Edad</dt><dd>Por confirmar</dd>
-                        <dt>Sexo</dt><dd>Macho</dd>
-                    </dl>
-                    <a class="boton" href="detalles-perritos.php?perrito=guero" target="_blank" rel="noopener">Conocer más</a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="foto-perrito">
-                        <img src="img/cafecito.jpg" alt="Cafecito">
-                    </div>
-                    <h3>Cafecito</h3>
-                    <p>Conoce a Cafecito y pregunta al comité por su historia.</p>
-                    <dl class="detalles-perrito">
-                        <dt>Tamaño</dt><dd>Grande</dd>
-                        <dt>Edad</dt><dd>Por confirmar</dd>
-                        <dt>Sexo</dt><dd>Macho</dd>
-                    </dl>
-                    <a class="boton" href="detalles-perritos.php?perrito=cafecito" target="_blank" rel="noopener">Conocer más</a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="foto-perrito">
-                        <img src="img/mazapan.jpg" alt="Mazapán">
-                    </div>
-                    <h3>Mazapán</h3>
-                    <p>Conoce a Mazapán y pregunta al comité por su historia.</p>
-                    <dl class="detalles-perrito">
-                        <dt>Tamaño</dt><dd>Mediano</dd>
-                        <dt>Edad</dt><dd>Por confirmar</dd>
-                        <dt>Sexo</dt><dd>Hembra</dd>
-                    </dl>
-                    <a class="boton" href="detalles-perritos.php?perrito=mazapan" target="_blank" rel="noopener">Conocer más</a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="foto-perrito">
-                        <img src="img/nose.jpg" alt="Bambi">
-                    </div>
-                    <h3>Bambi</h3>
-                    <p>Conoce a Bambi y pregunta al comité por su historia.</p>
-                    <dl class="detalles-perrito">
-                        <dt>Tamaño</dt><dd>Mediano</dd>
-                        <dt>Edad</dt><dd>Por confirmar</dd>
-                        <dt>Sexo</dt><dd>Macho</dd>
-                    </dl>
-                    <a class="boton" href="detalles-perritos.php?perrito=nose" target="_blank" rel="noopener">Conocer más</a>
-                </article>
-            </div>
+                            <h3><?= htmlspecialchars($perro['nombre'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <?php if (!empty($perro['historia'])): ?>
+                                <p><?= nl2br(htmlspecialchars($perro['historia'], ENT_QUOTES, 'UTF-8')) ?></p>
+                            <?php else: ?>
+                                <p>Conoce a <?= htmlspecialchars($perro['nombre'], ENT_QUOTES, 'UTF-8') ?> y pregunta al comité por su historia.</p>
+                            <?php endif; ?>
+                            <dl class="detalles-perrito">
+                                <dt>Tamaño</dt>
+                                <dd><?= htmlspecialchars($perro['tamano'] ?? 'No especificado', ENT_QUOTES, 'UTF-8') ?></dd>
+                                <dt>Edad</dt>
+                                <dd>
+                                    <?= $perro['edad'] !== null
+                                        ? htmlspecialchars((string) $perro['edad'], ENT_QUOTES, 'UTF-8') . ' años'
+                                        : 'No especificada' ?>
+                                </dd>
+                                <dt>Sexo</dt>
+                                <dd><?= htmlspecialchars($perro['sexo'] ?? 'No especificado', ENT_QUOTES, 'UTF-8') ?></dd>
+                            </dl>
+                            <a class="boton" href="adopcion.php">Quiero adoptar</a>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <p><a class="boton boton-secundario" href="perros.php">Ver y buscar perritos</a></p>
         </section>
 
         <section class="seccion bloque" id="proceso">
