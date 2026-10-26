@@ -106,7 +106,7 @@ if ($mostrarPerritosDestacados) {
             <h2>Perritos que buscan un hogar</h2>
 
             <?php if ($mostrarPerritosDestacados): ?>
-                <p class="mensaje">Mostramos nuestros perritos destacados. Al agregar perritos disponibles en la base de datos, aparecerán aquí automáticamente.</p>
+        
             <?php endif; ?>
             <div class="tarjetas">
                     <?php foreach ($perrosDisponibles as $perro): ?>
