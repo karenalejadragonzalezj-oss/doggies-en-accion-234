@@ -22,7 +22,7 @@ if ($mostrarPerritosDestacados) {
         ],
         [
             'nombre' => 'Güero',
-            'edad' => 1 año,
+            'edad' => 1,
             'sexo' => 'Macho',
             'tamano' => 'Grande',
             'foto' => 'img/guero.jpg',
