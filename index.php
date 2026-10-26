@@ -22,14 +22,14 @@ if ($mostrarPerritosDestacados) {
         ],
         [
             'nombre' => 'Güero',
-            'edad' => null,
+            'edad' => 1 año,
             'sexo' => 'Macho',
             'tamano' => 'Grande',
             'foto' => 'img/guero.jpg',
-            'historia' => null,
+            'historia' => 'Guero es cariñoso y jugueton. Le gusta mucho la compañia de otros perros juguetones, es limpio y noble.',
         ],
         [
-            'nombre' => 'Cafecito',
+            'nombre' => 'Beethoven',
             'edad' => null,
             'sexo' => 'Macho',
             'tamano' => 'Grande',
@@ -77,7 +77,7 @@ if ($mostrarPerritosDestacados) {
             <a href="perros.php">Buscar Perritos</a>
         </nav>
 
-        <a class="boton" href="adopcion.php">Quiero adoptar</a>
+        <a class="boton" href="adopcion.php">Conoce más</a>
     </header>
 
     <main>
