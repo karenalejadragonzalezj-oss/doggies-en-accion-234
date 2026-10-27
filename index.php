@@ -1,4 +1,4 @@
-<!<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -10,14 +10,14 @@
 <body>
     <header class="encabezado">
         <a class="logo" href="#inicio">🐾 Doggies en Acción 234</a>
-
-        <nav aria-label="Navegación principal">
-            <a href="registro.php">Crear cuenta</a>
-            <a href="#perritos">Perritos</a>
-            <a href="#proceso">Proceso</a>
-            <a href="#donar">Donar</a>
-            <a href="#comentarios">Comentarios</a>
-        </nav>
+<nav aria-label="Navegación principal">
+    <a href="registro.php">Crear cuenta</a>
+    <a href="#perritos">Perritos</a>
+    <a href="nuevos_integrantes.php">Nuevos Integrantes</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#donar">Donar</a>
+    <a href="#comentarios">Comentarios</a>
+</nav>
 
         <a class="boton" href="adopcion.php">Quiero adoptar</a>
     </header>
