@@ -76,16 +76,7 @@ if ($mostrarPerritosDestacados) {
     <a href="#comentarios">Comentarios</a>
 </nav>
 
-        <nav aria-label="Navegación principal">
-            <a href="registro.php">Crear cuenta</a>
-            <a href="#perritos">Perritos</a>
-            <a href="#proceso">Proceso</a>
-            <a href="#donar">Donar</a>
-            <a href="#comentarios">Comentarios</a>
-            <a href="perros.php">Buscar Perritos</a>
-        </nav>
-
-        <a class="boton" href="adopcion.php">Conoce más</a>
+        
     </header>
 
     <main>
