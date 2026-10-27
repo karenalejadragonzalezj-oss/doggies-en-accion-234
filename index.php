@@ -148,7 +148,7 @@ if ($mostrarPerritosDestacados) {
                                 <dt>Sexo</dt>
                                 <dd><?= htmlspecialchars($perro['sexo'] ?? 'No especificado', ENT_QUOTES, 'UTF-8') ?></dd>
                             </dl>
-                            <a class="boton" href="adopcion.php">Quiero adoptar</a>
+                            <a class="boton" href="adopcion.php">Ver más</a>
                         </article>
                     <?php endforeach; ?>
             </div>
