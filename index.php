@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 <?php
 require_once __DIR__ . '/conexion.php';
 
@@ -57,7 +55,6 @@ if ($mostrarPerritosDestacados) {
     ];
 }
 ?>
->>>>>>> f506985e3a58ec46971f8d6f2f657414164ac514
 <!doctype html>
 <html lang="es">
 <head>
@@ -70,7 +67,6 @@ if ($mostrarPerritosDestacados) {
 <body>
     <header class="encabezado">
         <a class="logo" href="#inicio">🐾 Doggies en Acción 234</a>
-<<<<<<< HEAD
 <nav aria-label="Navegación principal">
     <a href="registro.php">Crear cuenta</a>
     <a href="#perritos">Perritos</a>
@@ -79,7 +75,6 @@ if ($mostrarPerritosDestacados) {
     <a href="#donar">Donar</a>
     <a href="#comentarios">Comentarios</a>
 </nav>
-=======
 
         <nav aria-label="Navegación principal">
             <a href="registro.php">Crear cuenta</a>
@@ -89,7 +84,6 @@ if ($mostrarPerritosDestacados) {
             <a href="#comentarios">Comentarios</a>
             <a href="perros.php">Buscar Perritos</a>
         </nav>
->>>>>>> f506985e3a58ec46971f8d6f2f657414164ac514
 
         <a class="boton" href="adopcion.php">Conoce más</a>
     </header>
