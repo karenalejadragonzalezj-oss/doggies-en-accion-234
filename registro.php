@@ -2,6 +2,7 @@
 require_once __DIR__ . '/conexion.php';
 
 $mensaje = '';
+$registroExitoso = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = trim($_POST['nombre'] ?? '');
@@ -11,12 +12,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($nombre === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
         $mensaje = 'Escribe tu nombre y un correo válido.';
-    } elseif (strlen($contrasena) < 8) {
-        $mensaje = 'La contraseña debe tener al menos 8 caracteres.';
+
+    } elseif (!preg_match('/^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$/', $contrasena)) {
+        $mensaje = 'La contraseña debe tener al menos 8 caracteres, una mayúscula, un número y un símbolo especial.';
+
     } elseif ($contrasena !== $confirmacion) {
         $mensaje = 'Las contraseñas no coinciden.';
+
     } else {
-        $hash = password_hash($contrasena, PASSWORD_DEFAULT);
+        $hash = password_hash($contrasena, PASSWORD_BCRYPT);
 
         try {
             $consulta = $pdo->prepare(
@@ -30,7 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':hash' => $hash
             ]);
 
-            $mensaje = 'La cuenta se creó correctamente.';
+            $mensaje = '¡Tu cuenta se creó correctamente!';
+            $registroExitoso = true;
+
         } catch (PDOException $error) {
             error_log($error->getMessage());
 
@@ -46,35 +52,137 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Crea tu cuenta en Doggies en Acción 234 y conoce nuestra comunidad de adopción de perritos."
+    >
+
     <title>Crear cuenta | Doggies en Acción 234</title>
+
     <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
+
     <main class="formulario-registro">
+
+        <!-- Icono decorativo -->
+        <span class="icono-perro" aria-hidden="true">🐶</span>
+
+        <!-- Encabezado -->
         <h1>Crear cuenta</h1>
 
-        <form method="post">
-            <label for="nombre">Nombre:</label>
-            <input id="nombre" type="text" name="nombre" required>
+        <p class="subtitulo">
+            ¡Un nuevo amigo puede estar esperándote!
+            Únete a Doggies en Acción 234.
+        </p>
 
-            <label for="correo">Correo:</label>
-            <input id="correo" type="email" name="correo" required>
+        <!-- Formulario de registro -->
+        <form method="post" action="registro.php">
 
-            <label for="contrasena">Contraseña:</label>
-            <input id="contrasena" type="password" name="contrasena"
-                   required minlength="8">
+            <label for="nombre">
+                Nombre completo
+            </label>
 
-            <label for="confirmacion">Confirma la contraseña:</label>
-            <input id="confirmacion" type="password" name="confirmacion"
-                   required minlength="8">
+            <input
+                id="nombre"
+                type="text"
+                name="nombre"
+                placeholder="Escribe tu nombre"
+                autocomplete="name"
+                maxlength="150"
+                value="<?= htmlspecialchars($_POST['nombre'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                required
+            >
 
-            <button class="boton" type="submit">Registrarme</button>
+            <label for="correo">
+                Correo electrónico
+            </label>
+
+            <input
+                id="correo"
+                type="email"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                autocomplete="email"
+                maxlength="254"
+                value="<?= htmlspecialchars($_POST['correo'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                required
+            >
+
+            <label for="contrasena">
+                Contraseña
+            </label>
+
+            <input
+                id="contrasena"
+                type="password"
+                name="contrasena"
+                placeholder="Crea una contraseña segura"
+                autocomplete="new-password"
+                pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                title="Usa al menos 8 caracteres, una mayúscula, un número y un símbolo especial."
+                minlength="8"
+                required
+            >
+
+            <small>
+                Mínimo 8 caracteres, una mayúscula, un número y un símbolo.
+            </small>
+
+            <label for="confirmacion">
+                Confirmar contraseña
+            </label>
+
+            <input
+                id="confirmacion"
+                type="password"
+                name="confirmacion"
+                placeholder="Escribe nuevamente tu contraseña"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <!-- Botón de registro -->
+            <button class="boton" type="submit">
+                Crear mi cuenta
+            </button>
+
         </form>
 
-        <p><?= htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') ?></p>
+        <!-- Mensajes de respuesta -->
+        <?php if ($mensaje !== ''): ?>
+            <p
+                class="mensaje"
+                role="<?= $registroExitoso ? 'status' : 'alert' ?>"
+                aria-live="polite"
+            >
+                <?= htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>
+
+        <!-- Enlace al inicio de sesión -->
+        <p class="texto-enlace">
+            ¿Ya tienes una cuenta?
+            <a class="enlace" href="login.php">
+                Inicia sesión
+            </a>
+        </p>
+
+        <!-- Regreso a la página principal -->
+        <p class="texto-enlace">
+            <a class="enlace" href="index.php">
+                ← Volver al inicio
+            </a>
+        </p>
+
     </main>
+
 </body>
 </html>

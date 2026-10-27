@@ -2,7 +2,7 @@
 $host = 'localhost';
 $baseDatos = 'doggies234';
 $usuario = 'root';
-$contrasena = ''; // Valor usual de XAMPP local
+$contrasena = '';
 
 try {
     $pdo = new PDO(
