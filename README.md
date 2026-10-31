@@ -1,2 +1,12 @@
-# doggies-en-accion-234
+# Doggies en Acción 234
+
 Sitio web responsivo para el refugio escolar Huellitas de Luz: catálogo de perritos, adopciones, donaciones y voluntariado.
+
+## Iniciar el proyecto con XAMPP
+
+1. Inicia **Apache** y **MySQL** desde el panel de XAMPP.
+2. Abre `http://localhost/phpmyadmin`.
+3. En phpMyAdmin, selecciona **Importar**, elige `database/schema.sql` y pulsa **Importar**. El script crea la base `doggies234` y las tablas que utiliza el sitio, incluida `perros`.
+4. Abre `http://localhost/doggies-en-accion-234/`.
+
+La conexión predeterminada está configurada en `conexion.php` para MySQL local con el usuario `root` y contraseña vacía. Si tu configuración de MySQL es distinta, actualiza esos valores en ese archivo.
