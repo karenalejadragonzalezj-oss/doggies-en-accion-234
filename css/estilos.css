@@ -213,6 +213,40 @@ h1 {
     margin: 0;
 }
 
+.detalle-perrito {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.detalle-perrito__foto {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.detalle-perrito__contenido h2 {
+    margin-top: 0;
+}
+
+.detalle-perrito__datos {
+    display: grid;
+    grid-template-columns: minmax(130px, auto) 1fr;
+    gap: 10px 16px;
+    margin-bottom: 24px;
+}
+
+.detalle-perrito__datos dt {
+    font-weight: 700;
+}
+
+.detalle-perrito__datos dd {
+    margin: 0;
+}
+
 .bloque {
     margin: 20px 6%;
     padding: 25px;
@@ -421,6 +455,7 @@ footer {
 
     .portada,
     .tarjetas,
+    .detalle-perrito,
     .requisitos {
         grid-template-columns: 1fr;
     }

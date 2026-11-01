@@ -6,6 +6,9 @@ CREATE TABLE IF NOT EXISTS perros (
   tamano ENUM('Pequeño', 'Mediano', 'Grande') NULL,
   foto VARCHAR(255) NULL,
   historia TEXT NULL,
+  salud TEXT NULL,
+  vacunas_aplicadas TEXT NULL,
+  vacunas_faltantes TEXT NULL,
   necesidades TEXT NULL,
   estado ENUM('Disponible', 'En proceso de adopción', 'Adoptado')
     NOT NULL DEFAULT 'Disponible',

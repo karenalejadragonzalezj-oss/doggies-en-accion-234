@@ -13,6 +13,7 @@ $mostrarPerritosDestacados = count($perrosDisponibles) === 0;
 if ($mostrarPerritosDestacados) {
     $perrosDisponibles = [
         [
+            'id_perro' => 'demo-pepe',
             'nombre' => 'Pepe',
             'edad' => null,
             'sexo' => 'Macho',
@@ -21,6 +22,7 @@ if ($mostrarPerritosDestacados) {
             'historia' => null,
         ],
         [
+            'id_perro' => 'demo-guero',
             'nombre' => 'Güero',
             'edad' => 1,
             'sexo' => 'Macho',
@@ -29,6 +31,7 @@ if ($mostrarPerritosDestacados) {
             'historia' => 'Guero es cariñoso y jugueton. Le gusta mucho la compañia de otros perros juguetones, es limpio y noble.',
         ],
         [
+            'id_perro' => 'demo-beethoven',
             'nombre' => 'Beethoven',
             'edad' => null,
             'sexo' => 'Macho',
@@ -37,6 +40,7 @@ if ($mostrarPerritosDestacados) {
             'historia' => null,
         ],
         [
+            'id_perro' => 'demo-mazapan',
             'nombre' => 'Mazapán',
             'edad' => null,
             'sexo' => 'Hembra',
@@ -45,6 +49,7 @@ if ($mostrarPerritosDestacados) {
             'historia' => null,
         ],
         [
+            'id_perro' => 'demo-bambi',
             'nombre' => 'Bambi',
             'edad' => null,
             'sexo' => 'Macho',
@@ -147,7 +152,10 @@ if ($mostrarPerritosDestacados) {
                                 <dt>Sexo</dt>
                                 <dd><?= htmlspecialchars($perro['sexo'] ?? 'No especificado', ENT_QUOTES, 'UTF-8') ?></dd>
                             </dl>
-                            <a class="boton" href="adopcion.php">Ver más</a>
+                            <a
+                                class="boton"
+                                href="detalle_perro.php?id=<?= rawurlencode((string) $perro['id_perro']) ?>"
+                            >Conocer más</a>
                         </article>
                     <?php endforeach; ?>
             </div>

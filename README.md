@@ -10,3 +10,5 @@ Sitio web responsivo para el refugio escolar Huellitas de Luz: catálogo de perr
 4. Abre `http://localhost/doggies-en-accion-234/`.
 
 La conexión predeterminada está configurada en `conexion.php` para MySQL local con el usuario `root` y contraseña vacía. Si tu configuración de MySQL es distinta, actualiza esos valores en ese archivo.
+
+Si ya tenías instalada la base antes de agregar la ficha detallada de cada perrito, importa una sola vez `database/actualizar_detalles_perros.sql` desde phpMyAdmin. Los datos de salud y vacunación se muestran como no especificados hasta que los registres en la tabla `perros`.
