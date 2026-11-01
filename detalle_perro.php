@@ -16,11 +16,11 @@ if (is_string($id) && ctype_digit($id) && (int) $id > 0) {
     $perro = $consulta->fetch(PDO::FETCH_ASSOC) ?: null;
 } elseif (is_string($id)) {
     $perritosDestacados = [
-        'demo-pepe' => ['nombre' => 'Pepe', 'foto' => 'img/pinto.jpg'],
-        'demo-guero' => ['nombre' => 'Güero', 'foto' => 'img/guero.jpg'],
-        'demo-beethoven' => ['nombre' => 'Beethoven', 'foto' => 'img/cafecito.jpg'],
-        'demo-mazapan' => ['nombre' => 'Mazapán', 'foto' => 'img/mazapan.jpg'],
-        'demo-bambi' => ['nombre' => 'Bambi', 'foto' => 'img/nose.jpg'],
+        'demo-pepe' => ['nombre' => 'Pepe', 'foto' => 'img/pinto.jpg', 'edad' => 3, 'sexo' => 'Macho', 'tamano' => 'Grande'],
+        'demo-guero' => ['nombre' => 'Güero', 'foto' => 'img/guero.jpg', 'edad' => 1, 'sexo' => 'Macho', 'tamano' => 'Grande'],
+        'demo-beethoven' => ['nombre' => 'Beethoven', 'foto' => 'img/cafecito.jpg', 'edad' => 6, 'sexo' => 'Macho', 'tamano' => 'Grande'],
+        'demo-mazapan' => ['nombre' => 'Mazapán', 'foto' => 'img/mazapan.jpg', 'edad' => 2, 'sexo' => 'Hembra', 'tamano' => 'Mediano'],
+        'demo-bambi' => ['nombre' => 'Bambi', 'foto' => 'img/nose.jpg', 'edad' => 1, 'sexo' => 'Macho', 'tamano' => 'Mediano'],
     ];
 
     if (isset($perritosDestacados[$id])) {
