@@ -15,7 +15,7 @@ if ($mostrarPerritosDestacados) {
         [
             'id_perro' => 'demo-pepe',
             'nombre' => 'Pepe',
-            'edad' => null,
+            'edad' => 3,
             'sexo' => 'Macho',
             'tamano' => 'Grande',
             'foto' => 'img/pinto.jpg',
@@ -33,7 +33,7 @@ if ($mostrarPerritosDestacados) {
         [
             'id_perro' => 'demo-beethoven',
             'nombre' => 'Beethoven',
-            'edad' => null,
+            'edad' => 6,
             'sexo' => 'Macho',
             'tamano' => 'Grande',
             'foto' => 'img/cafecito.jpg',
@@ -42,7 +42,7 @@ if ($mostrarPerritosDestacados) {
         [
             'id_perro' => 'demo-mazapan',
             'nombre' => 'Mazapán',
-            'edad' => null,
+            'edad' => 2,
             'sexo' => 'Hembra',
             'tamano' => 'Mediano',
             'foto' => 'img/mazapan.jpg',
@@ -51,7 +51,7 @@ if ($mostrarPerritosDestacados) {
         [
             'id_perro' => 'demo-bambi',
             'nombre' => 'Bambi',
-            'edad' => null,
+            'edad' => 1,
             'sexo' => 'Macho',
             'tamano' => 'Mediano',
             'foto' => 'img/nose.jpg',
