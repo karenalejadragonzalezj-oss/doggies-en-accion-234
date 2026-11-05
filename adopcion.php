@@ -1,22 +1,9 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adopción responsable | Doggies en Acción 234</title>
-    <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body>
-    <header class="encabezado">
-        <a class="logo" href="index.php">🐾 Doggies en Acción 234</a>
-        <nav aria-label="Navegación principal">
-            <a href="index.php">Inicio</a>
-            <a href="index.php#perritos">Perritos</a>
-            <a href="index.php#donar">Donar</a>
-        </nav>
-    </header>
-
-    <main>
+<?php
+$titulo = 'Adopción responsable';
+$descripcion = 'Conoce los requisitos y envía una solicitud de adopción responsable.';
+require __DIR__ . '/partes/encabezado.php';
+?>
+    <main id="contenido">
         <section class="seccion">
             <p class="etiqueta">Adopción responsable</p>
             <h1>Antes de adoptar</h1>
@@ -69,9 +56,4 @@
             </form>
         </section>
     </main>
-
-    <footer>
-        <p>Doggies en Acción 234 · CBTis 234</p>
-    </footer>
-</body>
-</html>
+<?php require __DIR__ . '/partes/pie.php'; ?>
