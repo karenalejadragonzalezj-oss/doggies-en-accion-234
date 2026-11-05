@@ -1,17 +1,24 @@
 <?php
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/datos_validacion.php';
 
 $mensaje = '';
 $registroExitoso = false;
+$nombre = '';
+$correo = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nombre = trim($_POST['nombre'] ?? '');
-    $correo = trim($_POST['correo'] ?? '');
-    $contrasena = $_POST['contrasena'] ?? '';
-    $confirmacion = $_POST['confirmacion'] ?? '';
+    $nombre = is_string($_POST['nombre'] ?? null) ? trim($_POST['nombre']) : '';
+    $correo = is_string($_POST['correo'] ?? null) ? trim($_POST['correo']) : '';
+    $contrasena = is_string($_POST['contrasena'] ?? null) ? $_POST['contrasena'] : '';
+    $confirmacion = is_string($_POST['confirmacion'] ?? null) ? $_POST['confirmacion'] : '';
+    $campoSitioWeb = is_string($_POST['sitio_web'] ?? null) ? trim($_POST['sitio_web']) : '';
 
-    if ($nombre === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-        $mensaje = 'Escribe tu nombre y un correo válido.';
+    if ($campoSitioWeb !== '') {
+        $mensaje = 'No se pudo validar el registro.';
+
+    } elseif (!validarNombre($nombre) || !validarCorreo($correo) || strlen($correo) > 150) {
+        $mensaje = 'Escribe un nombre válido y un correo electrónico válido (máximo 150 caracteres).';
 
     } elseif (!preg_match('/^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$/', $contrasena)) {
         $mensaje = 'La contraseña debe tener al menos 8 caracteres, una mayúscula, un número y un símbolo especial.';
@@ -95,8 +102,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 name="nombre"
                 placeholder="Escribe tu nombre"
                 autocomplete="name"
-                maxlength="150"
-                value="<?= htmlspecialchars($_POST['nombre'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                minlength="2"
+                maxlength="100"
+                value="<?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?>"
                 required
             >
 
@@ -110,8 +118,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 name="correo"
                 placeholder="ejemplo@correo.com"
                 autocomplete="email"
-                maxlength="254"
-                value="<?= htmlspecialchars($_POST['correo'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                maxlength="150"
+                value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>"
                 required
             >
 
@@ -148,6 +156,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 minlength="8"
                 required
             >
+
+            <div aria-hidden="true" style="position: absolute; left: -10000px;">
+                <label for="sitio_web">Deja este campo vacío</label>
+                <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
 
             <!-- Botón de registro -->
             <button class="boton" type="submit">
