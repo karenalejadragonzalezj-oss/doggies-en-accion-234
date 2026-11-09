@@ -87,8 +87,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="requisitos">
                 <article class="tarjeta">
-                    <h2>Edad y responsabilidad</h2>
-                    <p>La persona solicitante debe ser mayor de edad y poder hacerse responsable del cuidado del perrito.</p>
+                    <h2>solicitante</h2>
+                    <p>La persona solicitante debe ser miembro del plantel </p>
                 </article>
 
                 <article class="tarjeta">
@@ -106,41 +106,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p>La adopción implica cuidar al perrito durante toda su vida.</p>
                 </article>
             </div>
+            <div style="text-align: center; margin-top: 30px;">
+    <a href="solicitud.php" class="boton">
+        Solicitar adopción 🐾
+    </a>
+</div>
         </section>
-
-        <section class="seccion formulario" id="solicitud">
-            <h2>Solicitud de adopción</h2>
-            <p>Completa estos datos para que el comité pueda ponerse en contacto contigo.</p>
-
-            <form method="post">
-                <div aria-hidden="true" style="position: absolute; left: -10000px;">
-                    <label for="sitio_web">Deja este campo vacío</label>
-                    <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
-                </div>
-
-                <label for="nombre">Nombre completo</label>
-                <input id="nombre" name="nombre" type="text" minlength="2" maxlength="100" autocomplete="name" value="<?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?>" required>
-
-                <label for="correo">Correo electrónico</label>
-                <input id="correo" name="correo" type="email" maxlength="254" autocomplete="email" value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>" required>
-
-                <label for="telefono">Teléfono de contacto</label>
-                <input id="telefono" name="telefono" type="tel" pattern="[\+0-9\s().-]{10,20}" title="Ingresa un teléfono mexicano de 10 dígitos, con prefijo +52 opcional." maxlength="20" autocomplete="tel" value="<?= htmlspecialchars($telefono, ENT_QUOTES, 'UTF-8') ?>" required>
-
-                <label for="perrito">¿Qué perrito te interesa?</label>
-                <input id="perrito" name="perrito" type="text" maxlength="100" value="<?= htmlspecialchars($perrito, ENT_QUOTES, 'UTF-8') ?>">
-
-                <label for="motivo">¿Por qué te gustaría adoptar?</label>
-                <textarea id="motivo" name="motivo" rows="5" minlength="10" maxlength="1000" required><?= htmlspecialchars($motivo, ENT_QUOTES, 'UTF-8') ?></textarea>
-
-                <button class="boton" type="submit">Validar datos</button>
-            </form>
-
-            <?php if ($mensajeValidacion !== ''): ?>
-                <p class="mensaje" role="<?= $validacionExitosa ? 'status' : 'alert' ?>" aria-live="polite">
-                    <?= htmlspecialchars($mensajeValidacion, ENT_QUOTES, 'UTF-8') ?>
-                </p>
-            <?php endif; ?>
-        </section>
-    </main>
-<?php require __DIR__ . '/partes/pie.php'; ?>

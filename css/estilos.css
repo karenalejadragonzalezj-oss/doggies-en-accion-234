@@ -875,3 +875,308 @@ footer {
     .inicio .comentarios { grid-template-columns: repeat(3, 1fr); }
     .inicio .donar { grid-template-columns: 1.4fr 1fr; gap: 3rem; }
 }
+/* =========================================
+   PROCESO DESPUÉS DE LA SOLICITUD
+   DOGGIES EN ACCIÓN 234
+   Colores: azul, negro y blanco
+========================================= */
+
+.proceso-adopcion {
+    width: min(1100px, 90%);
+    margin: 45px auto;
+    padding: clamp(25px, 5vw, 55px);
+    background: #ffffff;
+    border: 1px solid #d7e1eb;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(15, 35, 60, 0.10);
+}
+
+.proceso-adopcion .etiqueta {
+    color: #1769aa;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.proceso-adopcion h1 {
+    max-width: 750px;
+    margin: 12px 0 18px;
+    color: #111827;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+}
+
+.proceso-adopcion .introduccion {
+    max-width: 700px;
+    margin-bottom: 35px;
+    color: #596579;
+    font-size: 17px;
+}
+
+/* TARJETAS DE LOS PASOS */
+
+.pasos-adopcion {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.paso-adopcion {
+    position: relative;
+    padding: 28px 22px;
+    background: #f0f6fc;
+    border: 1px solid #d5e5f4;
+    border-top: 5px solid #1769aa;
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.paso-adopcion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 105, 170, 0.13);
+}
+
+.numero-paso {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: #1769aa;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.icono-paso {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 20px;
+    background: #1769aa;
+    border-radius: 15px;
+    font-size: 29px;
+}
+
+.paso-adopcion h2 {
+    margin: 0 0 12px;
+    color: #111827;
+    font-size: 21px;
+}
+
+.paso-adopcion p {
+    margin: 0;
+    color: #596579;
+    line-height: 1.7;
+}
+
+/* AVISO FINAL */
+
+.aviso-adopcion {
+    margin: 35px 0 25px;
+    padding: 28px;
+    background: #111827;
+    border-left: 6px solid #267fbd;
+    border-radius: 15px;
+    color: #ffffff;
+}
+
+.aviso-adopcion h2 {
+    margin: 0 0 12px;
+    color: #ffffff;
+}
+
+.aviso-adopcion p {
+    margin: 0;
+    color: #e5edf6;
+    line-height: 1.7;
+}
+
+/* BOTONES */
+
+.proceso-adopcion > .boton {
+    margin: 8px 8px 0 0;
+    background: #1769aa;
+    border: 2px solid #1769aa;
+    color: #ffffff;
+}
+
+.proceso-adopcion > .boton:hover {
+    background: #0e4f86;
+    border-color: #0e4f86;
+}
+
+.proceso-adopcion > .boton-secundario {
+    background: #ffffff;
+    border: 2px solid #111827;
+    color: #111827;
+}
+
+.proceso-adopcion > .boton-secundario:hover {
+    background: #111827;
+    border-color: #111827;
+    color: #ffffff;
+}
+
+/* PIE DE PÁGINA */
+
+body > footer {
+    background: #111827;
+    color: #ffffff;
+    padding: 25px;
+}
+
+/* TABLET Y CELULAR */
+
+@media (max-width: 750px) {
+    .pasos-adopcion {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-adopcion {
+        width: 92%;
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    .paso-adopcion {
+        padding: 25px 20px;
+    }
+
+    .aviso-adopcion {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .proceso-adopcion > .boton {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+    }
+}
+
+/* =========================================
+   FORMULARIO DE SOLICITUD DE ADOPCIÓN
+========================================= */
+
+.formulario-solicitud {
+    width: min(680px, 92%);
+    margin: 45px auto;
+    padding: clamp(25px, 5vw, 45px);
+    background: #ffffff;
+    border: 1px solid #d7e1eb;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(15, 35, 60, 0.12);
+}
+
+.solicitud-cabecera {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.solicitud-icono {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.formulario-solicitud .etiqueta {
+    color: #1769aa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.formulario-solicitud h1 {
+    max-width: none;
+    margin: 10px 0 15px;
+    color: #111827;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.descripcion-solicitud {
+    color: #657386;
+    line-height: 1.7;
+}
+
+.formulario-solicitud form {
+    display: grid;
+    gap: 18px;
+}
+
+.campo-solicitud {
+    display: grid;
+    gap: 7px;
+}
+
+.campo-solicitud label {
+    color: #111827;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.campo-solicitud input,
+.campo-solicitud select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbd8e6;
+    border-radius: 10px;
+    background: #f8fbff;
+    color: #171b24;
+    font: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.campo-solicitud input:focus,
+.campo-solicitud select:focus {
+    outline: none;
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, .15);
+    background: #ffffff;
+}
+
+.campo-solicitud input::placeholder {
+    color: #8995a5;
+}
+
+.boton-enviar-solicitud {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #1769aa;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.boton-enviar-solicitud:hover {
+    background: #0e4f86;
+}
+
+.formulario-solicitud .regresar {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 11px 18px;
+    background: #111827;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.formulario-solicitud .regresar:hover {
+    background: #303d50;
+}
+
+@media (max-width: 600px) {
+    .formulario-solicitud {
+        width: 92%;
+        margin: 25px auto;
+        padding: 25px 19px;
+    }
+
+    .formulario-solicitud .regresar {
+        width: 100%;
+        text-align: center;
+    }
+}
