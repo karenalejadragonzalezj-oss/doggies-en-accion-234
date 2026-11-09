@@ -24,7 +24,7 @@ $menu = [
         ['perros.php', '🐶', 'Ver perritos'],
         ['nuevos_integrantes.php', '🆕', 'Nuevos integrantes'],
         ['adoptar/como_adoptar.php', '📋', 'Cómo adoptar'],
-        ['adoptar/adopcion.php', '✍️', 'Iniciar solicitud'],
+        ['solicitud.php', '✍️', 'Iniciar solicitud'],
     ],
     'Ayudar' => [
         ['donar.php', '🎁', 'Donar'],
@@ -37,6 +37,7 @@ $menu = [
 
 $paginaActual = $paginaActualOverride ?? basename($_SERVER['SCRIPT_NAME'] ?? '');
 $grupoAbierto = array_key_first($menu);
+
 foreach ($menu as $nombreGrupo => $opciones) {
     foreach ($opciones as $opcion) {
         if (basename($opcion[0]) === $paginaActual) {

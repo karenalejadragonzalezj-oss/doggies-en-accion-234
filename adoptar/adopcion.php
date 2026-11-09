@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/datos_validacion.php';
+require_once __DIR__ . '/../datos_validacion.php';
 
 if (!function_exists('e')) {
     function e($valor): string
