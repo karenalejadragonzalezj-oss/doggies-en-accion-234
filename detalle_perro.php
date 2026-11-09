@@ -102,7 +102,7 @@ $datoNoDisponible = 'Información no especificada. Consulta al comité para cono
                         <h2>Cuidados y necesidades</h2>
                         <p><?= !empty($perro['necesidades']) ? nl2br(htmlspecialchars($perro['necesidades'], ENT_QUOTES, 'UTF-8')) : $datoNoDisponible ?></p>
 
-                        <a class="boton" href="adopcion.php">Iniciar solicitud de adopción</a>
+                        <a class="boton" href="adoptar/adopcion.php">Iniciar solicitud de adopción</a>
                     </div>
                 </article>
             <?php else: ?>

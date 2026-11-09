@@ -3,10 +3,10 @@
             <p class="pie__marca">Doggies en Acción 234</p>
             <p>Proyecto Huellitas de Luz, CBTis 234</p>
             <nav aria-label="Enlaces del pie">
-                <a href="perros.php">Perritos</a>
-                <a href="como_adoptar.php">Cómo adoptar</a>
-                <a href="donar.php">Donar</a>
-                <a href="registro.php">Crear cuenta</a>
+                <a href="<?= e($rutaBase ?? '') ?>perros.php">Perritos</a>
+                <a href="<?= e($rutaBase ?? '') ?>adoptar/como_adoptar.php">Cómo adoptar</a>
+                <a href="<?= e($rutaBase ?? '') ?>donar.php">Donar</a>
+                <a href="<?= e($rutaBase ?? '') ?>registro.php">Crear cuenta</a>
             </nav>
         </div>
     </footer>

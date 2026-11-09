@@ -1,7 +1,7 @@
 <?php
 $titulo = 'Cómo adoptar';
 $descripcion = 'Los tres pasos para adoptar un perrito con Doggies en Acción 234.';
-require __DIR__ . '/partes/encabezado.php';
+require __DIR__ . '/../partes/encabezado.php';
 ?>
 <main id="contenido">
     <section class="encabezado-pagina">
@@ -26,8 +26,8 @@ require __DIR__ . '/partes/encabezado.php';
         </ol>
         <div class="acciones">
             <a class="boton boton--claro" href="adopcion.php">Iniciar solicitud</a>
-            <a class="boton boton--claro" href="perros.php">Ver perritos</a>
+            <a class="boton boton--claro" href="../perros.php">Ver perritos</a>
         </div>
     </section>
 </main>
-<?php require __DIR__ . '/partes/pie.php'; ?>
+<?php require __DIR__ . '/../partes/pie.php'; ?>

@@ -41,15 +41,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adopción responsable | Doggies en Acción 234</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
 <body>
     <header class="encabezado">
-        <a class="logo" href="index.php">🐾 Doggies en Acción 234</a>
+        <a class="logo" href="../index.php">🐾 Doggies en Acción 234</a>
         <nav aria-label="Navegación principal">
-            <a href="index.php">Inicio</a>
-            <a href="index.php#perritos">Perritos</a>
-            <a href="index.php#donar">Donar</a>
+            <a href="../index.php">Inicio</a>
+            <a href="como_adoptar.php">Cómo adoptar</a>
+            <a href="../perros.php">Perritos</a>
         </nav>
     </header>
 
@@ -117,4 +117,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
         </section>
     </main>
-<?php require __DIR__ . '/partes/pie.php'; ?>
+<?php $rutaBase = '../'; require __DIR__ . '/../partes/pie.php'; ?>
