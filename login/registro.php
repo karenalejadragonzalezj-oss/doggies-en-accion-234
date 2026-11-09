@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/datos_validacion.php';
+require_once __DIR__ . '/../conexion.php';
+require_once __DIR__ . '/../adoptar/datos_validacion.php';
 
 $mensaje = '';
 $registroExitoso = false;
@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <title>Crear cuenta | Doggies en Acción 234</title>
 
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
 
 <body>
@@ -154,15 +154,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 required
             >
 
-<<<<<<< HEAD
-=======
             <div aria-hidden="true" style="position: absolute; left: -10000px;">
                 <label for="sitio_web">Deja este campo vacío</label>
                 <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
             </div>
-
-            <!-- Botón de registro -->
->>>>>>> 68432767099479b2b346e90e1434fa2277a93661
             <button class="boton" type="submit">
                 Crear mi cuenta
             </button>
@@ -187,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </p>
 
         <p class="texto-enlace">
-            <a class="enlace" href="index.php">
+            <a class="enlace" href="../index.php">
                 ← Volver al inicio
             </a>
         </p>

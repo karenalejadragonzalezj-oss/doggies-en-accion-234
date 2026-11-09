@@ -31,7 +31,7 @@ $menu = [
     ],
     'Comunidad' => [
         ['index.php#comentarios', '💬', 'Comentarios'],
-        ['registro.php', '👤', 'Crear cuenta'],
+        ['login/registro.php', '👤', 'Crear cuenta'],
     ],
 ];
 

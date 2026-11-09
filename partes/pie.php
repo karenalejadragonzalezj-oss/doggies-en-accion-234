@@ -6,7 +6,7 @@
                 <a href="<?= e($rutaBase ?? '') ?>perros.php">Perritos</a>
                 <a href="<?= e($rutaBase ?? '') ?>adoptar/como_adoptar.php">Cómo adoptar</a>
                 <a href="<?= e($rutaBase ?? '') ?>donar.php">Donar</a>
-                <a href="<?= e($rutaBase ?? '') ?>registro.php">Crear cuenta</a>
+                <a href="<?= e($rutaBase ?? '') ?>login/registro.php">Crear cuenta</a>
             </nav>
         </div>
     </footer>
