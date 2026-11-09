@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/datos_validacion.php';
+require_once __DIR__ . '/conexion.php';
 
 $nombre = '';
 $correo = '';
@@ -24,11 +25,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $validarCorreo = validarCorreo($correo);
         $validarTelefono = validarTelefono($telefono);
         $validarMotivo = validarTextoPersonal($motivo);
+    if ($validarNombre && $validarCorreo && $validarTelefono && $validarMotivo) {
 
-        if ($validarNombre && $validarCorreo && $validarTelefono && $validarMotivo) {
-            $mensajeValidacion = 'Los datos ingresados son válidos. Pronto nos pondremos en contacto contigo.';
-            $validacionExitosa = true;
-        } else {
+    try {
+
+            $consulta = $pdo->prepare(
+            'INSERT INTO solicitudes_adopcion
+            (nombre, correo, telefono, perrito, motivo)
+            VALUES
+            (:nombre, :correo, :telefono, :perrito, :motivo)'
+        );
+
+          $consulta->execute([
+            ':nombre' => $nombre,
+            ':correo' => $correo,
+            ':telefono' => $telefono,
+            ':perrito' => $perrito,
+         ':motivo' => $motivo
+        ]);
+
+          $mensajeValidacion = 'Solicitud enviada correctamente.';
+          $validacionExitosa = true;
+
+        } catch (PDOException $error) {
+
+           error_log($error->getMessage());
+
+           $mensajeValidacion = $error->getMessage();
+           $validacionExitosa = false;
+        }
+        }else {
             $mensajeValidacion = 'Revisá los datos ingresados: nombre, correo, teléfono y motivo deben ser válidos.';
             $validacionExitosa = false;
         }
