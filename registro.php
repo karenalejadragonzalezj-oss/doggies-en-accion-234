@@ -78,10 +78,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <main class="formulario-registro">
 
-        <!-- Icono decorativo -->
         <span class="icono-perro" aria-hidden="true">🐶</span>
 
-        <!-- Encabezado -->
         <h1>Crear cuenta</h1>
 
         <p class="subtitulo">
@@ -89,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Únete a Doggies en Acción 234.
         </p>
 
-        <!-- Formulario de registro -->
         <form method="post" action="registro.php">
 
             <label for="nombre">
@@ -157,19 +154,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 required
             >
 
+<<<<<<< HEAD
+=======
             <div aria-hidden="true" style="position: absolute; left: -10000px;">
                 <label for="sitio_web">Deja este campo vacío</label>
                 <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <!-- Botón de registro -->
+>>>>>>> 68432767099479b2b346e90e1434fa2277a93661
             <button class="boton" type="submit">
                 Crear mi cuenta
             </button>
 
         </form>
 
-        <!-- Mensajes de respuesta -->
         <?php if ($mensaje !== ''): ?>
             <p
                 class="mensaje"
@@ -180,7 +179,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </p>
         <?php endif; ?>
 
-        <!-- Enlace al inicio de sesión -->
         <p class="texto-enlace">
             ¿Ya tienes una cuenta?
             <a class="enlace" href="login.php">
@@ -188,7 +186,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </a>
         </p>
 
-        <!-- Regreso a la página principal -->
         <p class="texto-enlace">
             <a class="enlace" href="index.php">
                 ← Volver al inicio

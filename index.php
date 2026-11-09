@@ -1,191 +1,98 @@
 <?php
 require_once __DIR__ . '/conexion.php';
 
-$consulta = $pdo->query(
-    "SELECT id_perro, nombre, edad, sexo, tamano, foto, historia
-     FROM perros
-     WHERE estado = 'Disponible'
-     ORDER BY creado_en DESC, id_perro DESC"
-);
-$perrosDisponibles = $consulta->fetchAll(PDO::FETCH_ASSOC);
-$mostrarPerritosDestacados = count($perrosDisponibles) === 0;
-
-if ($mostrarPerritosDestacados) {
-    $perrosDisponibles = [
-        [
-            'id_perro' => 'demo-pepe',
-            'nombre' => 'Pepe',
-            'edad' => 3,
-            'sexo' => 'Macho',
-            'tamano' => 'Grande',
-            'foto' => 'img/pinto.jpg',
-            'historia' => null,
-        ],
-        [
-            'id_perro' => 'demo-guero',
-            'nombre' => 'Güero',
-            'edad' => 1,
-            'sexo' => 'Macho',
-            'tamano' => 'Grande',
-            'foto' => 'img/guero.jpg',
-            'historia' => 'Guero es cariñoso y jugueton. Le gusta mucho la compañia de otros perros juguetones, es limpio y noble.',
-        ],
-        [
-            'id_perro' => 'demo-beethoven',
-            'nombre' => 'Beethoven',
-            'edad' => 6,
-            'sexo' => 'Macho',
-            'tamano' => 'Grande',
-            'foto' => 'img/cafecito.jpg',
-            'historia' => null,
-        ],
-        [
-            'id_perro' => 'demo-mazapan',
-            'nombre' => 'Mazapán',
-            'edad' => 2,
-            'sexo' => 'Hembra',
-            'tamano' => 'Mediano',
-            'foto' => 'img/mazapan.jpg',
-            'historia' => null,
-        ],
-        [
-            'id_perro' => 'demo-bambi',
-            'nombre' => 'Bambi',
-            'edad' => 1,
-            'sexo' => 'Macho',
-            'tamano' => 'Mediano',
-            'foto' => 'img/nose.jpg',
-            'historia' => null,
-        ],
-    ];
+$totalDisponibles = 0;
+$totalAdoptados = 0;
+try {
+    $totalDisponibles = (int) $pdo->query("SELECT COUNT(*) FROM perros WHERE estado = 'Disponible'")->fetchColumn();
+    $totalAdoptados   = (int) $pdo->query("SELECT COUNT(*) FROM perros WHERE estado = 'Adoptado'")->fetchColumn();
+} catch (PDOException $ex) {
 }
+
+$comentarios = [];
+try {
+    $comentarios = $pdo->query(
+        "SELECT nombre_autor, mensaje, creado_en
+         FROM comentarios
+         WHERE aprobado = 1
+         ORDER BY creado_en DESC
+         LIMIT 3"
+    )->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $ex) {
+
+}
+
+$mensajeComentario = $_GET['comentario'] ?? '';
+
+require __DIR__ . '/partes/encabezado.php';
 ?>
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doggies en Acción 234</title>
-    <link rel="stylesheet" href="css/estilos.css?v=2">
-</head>
 
-<body>
-    <header class="encabezado">
-        <a class="logo" href="#inicio">🐾 Doggies en Acción 234</a>
-<nav aria-label="Navegación principal">
-    <a href="registro.php">Crear cuenta</a>
-    <a href="#perritos">Perritos</a>
-    <a href="nuevos_integrantes.php">Nuevos Integrantes</a>
-    <a href="#proceso">Proceso</a>
-    <a href="#donar">Donar</a>
-    <a href="#comentarios">Comentarios</a>
-</nav>
-
-        
-    </header>
-
-    <main>
+    <main id="contenido">
         <section class="portada" id="inicio">
-            <div>
-                <p class="etiqueta">Huellitas de Luz · CBTis 234</p>
+            <div class="portada__texto">
+                <p class="portada__origen">Proyecto Huellitas de Luz del CBTis 234</p>
                 <h1>Encuentra a tu compañero de vida</h1>
-                <p>
-                    Conoce a los perritos que buscan un hogar y descubre
-                    cómo puedes ayudar.
-                    En Doggies en Accion 234, nos decidimos a crear un espacio para que los perritos que
-                    necesitan un hogar puedan encontrarlo y para que la comunidad pueda ayudar a estos
-                    pequeños amigos.
+                <p class="portada__descripcion">
+                    Somos un espacio para que los perritos sin hogar encuentren familia
+                    y para que la comunidad pueda ayudarlos. Conoce a quienes esperan,
+                    adopta o colabora.
                 </p>
-                <a class="boton" href="#perritos">Ver perritos</a>
-                <a class="boton boton-secundario" href="#donar">Quiero donar</a>
+                <div class="acciones">
+                    <a class="boton" href="perros.php">Ver perritos</a>
+                    <a class="boton boton-secundario" href="donar.php">Quiero donar</a>
+                </div>
             </div>
 
-            <div class="foto-portada">
-                <img src="img/portada.jpg" alt="Perrito de Doggies en Acción 234">
+            <div class="portada__foto">
+                <img src="img/portada.jpg" alt="Perrito de Doggies en Acción 234" width="640" height="720" fetchpriority="high">
+                <p class="placa" aria-hidden="true"><span>234</span></p>
             </div>
         </section>
 
-        <section class="seccion" id="perritos">
-            <p class="etiqueta">Adopción responsable</p>
-            <h2>Perritos que buscan un hogar</h2>
-
-            <?php if ($mostrarPerritosDestacados): ?>
-        
+        <?php if ($totalDisponibles > 0 || $totalAdoptados > 0): ?>
+        <ul class="cifras" aria-label="Resumen">
+            <?php if ($totalDisponibles > 0): ?>
+                <li><strong><?= e($totalDisponibles) ?></strong> <?= $totalDisponibles === 1 ? 'perrito espera' : 'perritos esperan' ?> un hogar</li>
             <?php endif; ?>
-            <div class="tarjetas">
-                    <?php foreach ($perrosDisponibles as $perro): ?>
-                        <?php
-                        $foto = $perro['foto'] ?? '';
-                        $fotoValida = is_string($foto)
-                            && preg_match('/\A(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp|gif)\z/i', $foto) === 1;
-                        ?>
-                        <article class="tarjeta">
-                            <?php if ($fotoValida): ?>
-                                <div class="foto-perrito">
-                                    <img
-                                        src="<?= htmlspecialchars($foto, ENT_QUOTES, 'UTF-8') ?>"
-                                        alt="Foto de <?= htmlspecialchars($perro['nombre'], ENT_QUOTES, 'UTF-8') ?>"
-                                        loading="lazy"
-                                    >
-                                </div>
-                            <?php else: ?>
-                                <div class="foto-perrito foto-perrito--sin-foto" aria-label="Sin foto">
-                                    🐾
-                                </div>
-                            <?php endif; ?>
+            <?php if ($totalAdoptados > 0): ?>
+                <li><strong><?= e($totalAdoptados) ?></strong> <?= $totalAdoptados === 1 ? 'ya encontró familia' : 'ya encontraron familia' ?></li>
+            <?php endif; ?>
+        </ul>
+        <?php endif; ?>
 
-                            <h3><?= htmlspecialchars($perro['nombre'], ENT_QUOTES, 'UTF-8') ?></h3>
-                            <?php if (!empty($perro['historia'])): ?>
-                                <p><?= nl2br(htmlspecialchars($perro['historia'], ENT_QUOTES, 'UTF-8')) ?></p>
-                            <?php else: ?>
-                                <p>Conoce a <?= htmlspecialchars($perro['nombre'], ENT_QUOTES, 'UTF-8') ?> y pregunta al comité por su historia.</p>
-                            <?php endif; ?>
-                            <dl class="detalles-perrito">
-                                <dt>Tamaño</dt>
-                                <dd><?= htmlspecialchars($perro['tamano'] ?? 'No especificado', ENT_QUOTES, 'UTF-8') ?></dd>
-                                <dt>Edad</dt>
-                                <dd>
-                                    <?= $perro['edad'] !== null
-                                        ? htmlspecialchars((string) $perro['edad'], ENT_QUOTES, 'UTF-8') . ' años'
-                                        : 'No especificada' ?>
-                                </dd>
-                                <dt>Sexo</dt>
-                                <dd><?= htmlspecialchars($perro['sexo'] ?? 'No especificado', ENT_QUOTES, 'UTF-8') ?></dd>
-                            </dl>
-                            <a
-                                class="boton"
-                                href="detalle_perro.php?id=<?= rawurlencode((string) $perro['id_perro']) ?>"
-                            >Conocer más</a>
-                        </article>
-                    <?php endforeach; ?>
-            </div>
-            <p><a class="boton boton-secundario" href="perros.php">Ver y buscar perritos</a></p>
-        </section>
-
-        <section class="seccion bloque" id="proceso">
-            <h2>¿Cómo adoptar?</h2>
-            <p>
-                1. Completa la solicitud ·
-                2. Platicamos contigo ·
-                3. Conoce a tu nuevo amigo
-            </p>
-            <a class="boton" href="adopcion.php">Iniciar solicitud</a>
-        </section>
-
-        <section class="seccion bloque" id="donar">
-            <h2>También puedes ayudar</h2>
-            <p>Apoya con alimento, medicinas o artículos para nuestros perritos.</p>
-            <a class="boton" href="mailto:contacto@ejemplo.com">Quiero colaborar</a>
-        </section>
-
-        <section class="seccion bloque" id="comentarios">
+        <section class="seccion seccion--suave" id="comentarios">
             <h2>Comentarios de la comunidad</h2>
-            <p>Pronto compartiremos aquí historias de adopción y apoyo.</p>
+
+            <?php if ($mensajeComentario === 'ok'): ?>
+                <p class="aviso aviso--ok" role="status">Gracias. Tu comentario se publicará cuando el comité lo revise.</p>
+            <?php elseif ($mensajeComentario === 'error'): ?>
+                <p class="aviso aviso--error" role="alert">No pudimos enviar tu comentario. Revisa que tengas nombre y mensaje (máximo 500 caracteres).</p>
+            <?php endif; ?>
+
+            <?php if ($comentarios): ?>
+                <div class="comentarios">
+                    <?php foreach ($comentarios as $c): ?>
+                        <blockquote class="comentario">
+                            <p><?= nl2br(e($c['mensaje'])) ?></p>
+                            <footer><?= e($c['nombre_autor']) ?></footer>
+                        </blockquote>
+                    <?php endforeach; ?>
+                </div>
+            <?php else: ?>
+                <p class="vacio">Aún no hay comentarios. Cuéntanos tu historia de adopción o cómo has ayudado.</p>
+            <?php endif; ?>
+
+            <form class="formulario" action="comentar.php" method="post">
+                <h3>Deja tu comentario</h3>
+                <label for="nombre_autor">Tu nombre</label>
+                <input id="nombre_autor" name="nombre_autor" type="text" maxlength="80" required autocomplete="name">
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="4" maxlength="500" required></textarea>
+
+                <button class="boton" type="submit">Enviar comentario</button>
+            </form>
         </section>
     </main>
 
-    <footer>
-        <p>Doggies en Acción 234 · CBTis 234</p>
-    </footer>
-</body>
-</html>
+<?php require __DIR__ . '/partes/pie.php'; ?>

@@ -1,35 +1,37 @@
 <?php
 require_once __DIR__ . '/datos_validacion.php';
 
-$mensajeValidacion = '';
-$validacionExitosa = false;
 $nombre = '';
 $correo = '';
 $telefono = '';
 $perrito = '';
 $motivo = '';
+$mensajeValidacion = '';
+$validacionExitosa = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nombre = is_string($_POST['nombre'] ?? null) ? trim($_POST['nombre']) : '';
-    $correo = is_string($_POST['correo'] ?? null) ? trim($_POST['correo']) : '';
-    $telefono = is_string($_POST['telefono'] ?? null) ? trim($_POST['telefono']) : '';
-    $perrito = is_string($_POST['perrito'] ?? null) ? trim($_POST['perrito']) : '';
-    $motivo = is_string($_POST['motivo'] ?? null) ? trim($_POST['motivo']) : '';
-    $campoSitioWeb = is_string($_POST['sitio_web'] ?? null) ? trim($_POST['sitio_web']) : '';
+    $nombre = isset($_POST['nombre']) && is_string($_POST['nombre']) ? trim($_POST['nombre']) : '';
+    $correo = isset($_POST['correo']) && is_string($_POST['correo']) ? trim($_POST['correo']) : '';
+    $telefono = isset($_POST['telefono']) && is_string($_POST['telefono']) ? trim($_POST['telefono']) : '';
+    $perrito = isset($_POST['perrito']) && is_string($_POST['perrito']) ? trim($_POST['perrito']) : '';
+    $motivo = isset($_POST['motivo']) && is_string($_POST['motivo']) ? trim($_POST['motivo']) : '';
 
-    if ($campoSitioWeb !== '') {
-        $mensajeValidacion = 'No se pudo validar la solicitud.';
-    } elseif (
-        !validarNombre($nombre)
-        || !validarCorreo($correo)
-        || !validarTelefono($telefono)
-        || ($perrito !== '' && !validarNombre($perrito))
-        || !validarTextoPersonal($motivo)
-    ) {
-        $mensajeValidacion = 'Revisa tus datos: nombre, correo, teléfono y motivo deben tener un formato válido y no incluir enlaces ni contenido sospechoso.';
+    if (!empty($_POST['sitio_web'])) {
+        $mensajeValidacion = 'Solicitud enviada de forma incorrecta.';
+        $validacionExitosa = false;
     } else {
-        $mensajeValidacion = 'Tus datos pasaron las validaciones anti-spam. Esta página aún no envía ni almacena solicitudes.';
-        $validacionExitosa = true;
+        $validarNombre = validarNombre($nombre);
+        $validarCorreo = validarCorreo($correo);
+        $validarTelefono = validarTelefono($telefono);
+        $validarMotivo = validarTextoPersonal($motivo);
+
+        if ($validarNombre && $validarCorreo && $validarTelefono && $validarMotivo) {
+            $mensajeValidacion = 'Los datos ingresados son válidos. Pronto nos pondremos en contacto contigo.';
+            $validacionExitosa = true;
+        } else {
+            $mensajeValidacion = 'Revisá los datos ingresados: nombre, correo, teléfono y motivo deben ser válidos.';
+            $validacionExitosa = false;
+        }
     }
 }
 ?>
@@ -115,9 +117,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
         </section>
     </main>
-
-    <footer>
-        <p>Doggies en Acción 234 · CBTis 234</p>
-    </footer>
-</body>
-</html>
+<?php require __DIR__ . '/partes/pie.php'; ?>

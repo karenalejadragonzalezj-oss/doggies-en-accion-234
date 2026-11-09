@@ -6,8 +6,7 @@ $perro = null;
 
 if (is_string($id) && ctype_digit($id) && (int) $id > 0) {
     $consulta = $pdo->prepare(
-        'SELECT id_perro, nombre, edad, sexo, tamano, foto, historia,
-                salud, vacunas_aplicadas, vacunas_faltantes, necesidades
+        'SELECT id_perro, nombre, edad, sexo, tamano, foto, historia, necesidades
          FROM perros
          WHERE id_perro = :id_perro
          LIMIT 1'
@@ -41,30 +40,32 @@ if ($perro === null) {
     http_response_code(404);
 }
 
+/* Vacunas de los perfiles anteriores; se mantienen en PHP para no agregar
+ * columnas a la tabla. Verifica estos datos con el comité antes de publicarlos. */
+$vacunasPorNombre = [
+    'Pepe' => 'Moquillo canino, Parvovirus y Adenovirus',
+    'Güero' => 'Moquillo canino, Parvovirus y Adenovirus',
+    'Beethoven' => 'Moquillo canino, Parvovirus y Adenovirus',
+    'Mazapán' => 'Moquillo canino, Parvovirus y Adenovirus',
+    'Bambi' => 'Moquillo canino, Parvovirus y Adenovirus',
+];
+$vacunasAplicadas = $perro
+    ? ($perro['vacunas_aplicadas'] ?? $vacunasPorNombre[$perro['nombre']] ?? null)
+    : null;
+
+$titulo = $perro ? 'Conoce a ' . $perro['nombre'] : 'Perrito no encontrado';
+$descripcion = $perro
+    ? 'Conoce la historia y los cuidados de ' . $perro['nombre'] . ', un perrito de Doggies en Acción 234.'
+    : 'No encontramos esa ficha de perrito.';
+$paginaActualOverride = 'perros.php';
+require __DIR__ . '/partes/encabezado.php';
+
 $foto = $perro['foto'] ?? '';
 $fotoValida = is_string($foto)
     && preg_match('/\A(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp|gif)\z/i', $foto) === 1;
 $datoNoDisponible = 'Información no especificada. Consulta al comité para conocer más.';
 ?>
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $perro ? 'Conoce a ' . htmlspecialchars($perro['nombre'], ENT_QUOTES, 'UTF-8') : 'Perrito no encontrado' ?> | Doggies en Acción 234</title>
-    <link rel="stylesheet" href="css/estilos.css?v=2">
-</head>
-<body>
-    <header class="encabezado">
-        <a class="logo" href="index.php">🐾 Doggies en Acción 234</a>
-        <nav aria-label="Navegación principal">
-            <a href="index.php">Inicio</a>
-            <a href="index.php#perritos">Perritos</a>
-            <a href="adopcion.php">Adopción</a>
-        </nav>
-    </header>
-
-    <main>
+    <main id="contenido">
         <section class="seccion">
             <p><a class="enlace" href="index.php#perritos">← Volver a los perritos</a></p>
 
@@ -95,17 +96,11 @@ $datoNoDisponible = 'Información no especificada. Consulta al comité para cono
                             <dd><?= htmlspecialchars($perro['tamano'] ?? 'No especificado', ENT_QUOTES, 'UTF-8') ?></dd>
                         </dl>
 
-                        <h2>Salud y cuidados</h2>
-                        <dl class="detalle-perrito__datos">
-                            <dt>Estado de salud</dt>
-                            <dd><?= !empty($perro['salud']) ? nl2br(htmlspecialchars($perro['salud'], ENT_QUOTES, 'UTF-8')) : $datoNoDisponible ?></dd>
-                            <dt>Vacunas aplicadas</dt>
-                            <dd><?= !empty($perro['vacunas_aplicadas']) ? nl2br(htmlspecialchars($perro['vacunas_aplicadas'], ENT_QUOTES, 'UTF-8')) : $datoNoDisponible ?></dd>
-                            <dt>Vacunas faltantes</dt>
-                            <dd><?= !empty($perro['vacunas_faltantes']) ? nl2br(htmlspecialchars($perro['vacunas_faltantes'], ENT_QUOTES, 'UTF-8')) : $datoNoDisponible ?></dd>
-                            <dt>Necesidades</dt>
-                            <dd><?= !empty($perro['necesidades']) ? nl2br(htmlspecialchars($perro['necesidades'], ENT_QUOTES, 'UTF-8')) : $datoNoDisponible ?></dd>
-                        </dl>
+                        <h2>Vacunas aplicadas</h2>
+                        <p><?= !empty($vacunasAplicadas) ? nl2br(htmlspecialchars($vacunasAplicadas, ENT_QUOTES, 'UTF-8')) : $datoNoDisponible ?></p>
+
+                        <h2>Cuidados y necesidades</h2>
+                        <p><?= !empty($perro['necesidades']) ? nl2br(htmlspecialchars($perro['necesidades'], ENT_QUOTES, 'UTF-8')) : $datoNoDisponible ?></p>
 
                         <a class="boton" href="adopcion.php">Iniciar solicitud de adopción</a>
                     </div>
@@ -116,9 +111,4 @@ $datoNoDisponible = 'Información no especificada. Consulta al comité para cono
             <?php endif; ?>
         </section>
     </main>
-
-    <footer>
-        <p>Doggies en Acción 234 · CBTis 234</p>
-    </footer>
-</body>
-</html>
+<?php require __DIR__ . '/partes/pie.php'; ?>
