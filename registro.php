@@ -118,11 +118,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label for="contrasena">
                 Contraseña
             </label>
-
+ 
             <input
                 id="contrasena"
                 type="password"
-                name="contrasena"
+                name="contrasena" 
                 placeholder="Crea una contraseña segura"
                 autocomplete="new-password"
                 pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
