@@ -1,3 +1,66 @@
+<?php
+require_once __DIR__ . '/datos_validacion.php';
+require_once __DIR__ . '/conexion.php';
+
+$nombre = '';
+$correo = '';
+$telefono = '';
+$perrito = '';
+$motivo = '';
+$mensajeValidacion = '';
+$validacionExitosa = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nombre = isset($_POST['nombre']) && is_string($_POST['nombre']) ? trim($_POST['nombre']) : '';
+    $correo = isset($_POST['correo']) && is_string($_POST['correo']) ? trim($_POST['correo']) : '';
+    $telefono = isset($_POST['telefono']) && is_string($_POST['telefono']) ? trim($_POST['telefono']) : '';
+    $perrito = isset($_POST['perrito']) && is_string($_POST['perrito']) ? trim($_POST['perrito']) : '';
+    $motivo = isset($_POST['motivo']) && is_string($_POST['motivo']) ? trim($_POST['motivo']) : '';
+
+    if (!empty($_POST['sitio_web'])) {
+        $mensajeValidacion = 'Solicitud enviada de forma incorrecta.';
+        $validacionExitosa = false;
+    } else {
+        $validarNombre = validarNombre($nombre);
+        $validarCorreo = validarCorreo($correo);
+        $validarTelefono = validarTelefono($telefono);
+        $validarMotivo = validarTextoPersonal($motivo);
+    if ($validarNombre && $validarCorreo && $validarTelefono && $validarMotivo) {
+
+    try {
+
+            $consulta = $pdo->prepare(
+            'INSERT INTO solicitudes_adopcion
+            (nombre, correo, telefono, perrito, motivo)
+            VALUES
+            (:nombre, :correo, :telefono, :perrito, :motivo)'
+        );
+
+          $consulta->execute([
+            ':nombre' => $nombre,
+            ':correo' => $correo,
+            ':telefono' => $telefono,
+            ':perrito' => $perrito,
+         ':motivo' => $motivo
+        ]);
+
+          $mensajeValidacion = 'Solicitud enviada correctamente.';
+          $validacionExitosa = true;
+
+        } catch (PDOException $error) {
+
+           error_log($error->getMessage());
+
+           $mensajeValidacion = $error->getMessage();
+           $validacionExitosa = false;
+        }
+        }else {
+            $mensajeValidacion = 'Revisá los datos ingresados: nombre, correo, teléfono y motivo deben ser válidos.';
+            $validacionExitosa = false;
+        }
+    }
+}
+?>
 <!doctype html>
 <html lang="es">
 <head>
@@ -24,8 +87,8 @@
 
             <div class="requisitos">
                 <article class="tarjeta">
-                    <h2>Edad y responsabilidad</h2>
-                    <p>La persona solicitante debe ser mayor de edad y poder hacerse responsable del cuidado del perrito.</p>
+                    <h2>solicitante</h2>
+                    <p>La persona solicitante debe ser miembro del plantel </p>
                 </article>
 
                 <article class="tarjeta">
@@ -43,35 +106,9 @@
                     <p>La adopción implica cuidar al perrito durante toda su vida.</p>
                 </article>
             </div>
+            <div style="text-align: center; margin-top: 30px;">
+    <a href="solicitud.php" class="boton">
+        Solicitar adopción 🐾
+    </a>
+</div>
         </section>
-
-        <section class="seccion formulario" id="solicitud">
-            <h2>Solicitud de adopción</h2>
-            <p>Completa estos datos para que el comité pueda ponerse en contacto contigo.</p>
-
-            <form method="post">
-                <label for="nombre">Nombre completo</label>
-                <input id="nombre" name="nombre" type="text" required>
-
-                <label for="correo">Correo electrónico</label>
-                <input id="correo" name="correo" type="email" required>
-
-                <label for="telefono">Teléfono de contacto</label>
-                <input id="telefono" name="telefono" type="tel" required>
-
-                <label for="perrito">¿Qué perrito te interesa?</label>
-                <input id="perrito" name="perrito" type="text">
-
-                <label for="motivo">¿Por qué te gustaría adoptar?</label>
-                <textarea id="motivo" name="motivo" rows="5" required></textarea>
-
-                <button class="boton" type="submit">Enviar solicitud</button>
-            </form>
-        </section>
-    </main>
-
-    <footer>
-        <p>Doggies en Acción 234 · CBTis 234</p>
-    </footer>
-</body>
-</html>
