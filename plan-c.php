@@ -12,13 +12,13 @@ require __DIR__ . '/partes/encabezado.php';
     <section class="seccion">
         <div class="donar">
             <div>
-                <h2>Ayuda para quienes más lo necesitan</h2>
-                <p>Cuando un perrito atraviesa un estado de salud delicado, la atención y el acompañamiento pueden hacer una gran diferencia.</p>
-                <p>Con el Plan C buscamos reunir apoyo para contribuir a sus cuidados, como consultas veterinarias, medicamentos y recuperación, de acuerdo con las necesidades de cada caso.</p>
+                <img class="detalle-perrito__foto" src="img/pinto.jpg" alt="Pepe, perrito del Plan C">
+                <h2>Pepe</h2>
+                <p>Pepe actualmente tiene gripe y necesita apoyo para sus cuidados.</p>
             </div>
             <div class="donar__accion">
-                <p>¿Te gustaría apoyar o conocer cómo ayudar? Escríbenos para coordinarnos.</p>
-                <a class="boton" href="mailto:contacto@ejemplo.com?subject=Quiero%20apoyar%20el%20Plan%20C">Quiero apoyar</a>
+                <p>¿Te gustaría apoyar a Pepe? Comunícate con uno de los encargados.</p>
+                <a class="boton" href="https://wa.me/528673077218?text=Quiero%20apoyar%20a%20Pepe%20del%20Plan%20C" target="_blank" rel="noopener noreferrer">Quiero apoyar</a>
             </div>
         </div>
     </section>
