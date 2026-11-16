@@ -827,6 +827,93 @@ footer {
 .inicio .donar__accion { padding: 1.5rem; border: 2px dashed #16879b; border-radius: 14px; background: #fff; }
 .inicio .donar__accion p { font-weight: 600; }
 
+/* ---------- Apartados de donaciones ---------- */
+.inicio .donaciones__etiqueta {
+    margin: 0 0 .35rem;
+    color: #16879b;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.inicio .donaciones__opciones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+.inicio .donaciones__tarjeta {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(41, 41, 41, .06);
+}
+.inicio .donaciones__icono {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--cielo);
+    font-size: 1.65rem;
+}
+.inicio .donaciones__tipo {
+    margin: 1rem 0 .15rem;
+    color: #16879b;
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.inicio .donaciones__tarjeta h3 {
+    margin: 0 0 .6rem;
+    font-size: 1.5rem;
+}
+.inicio .donaciones__tarjeta > p:not(.donaciones__tipo) {
+    color: var(--tinta-suave);
+}
+.inicio .donaciones__pendiente {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed #16879b;
+    border-radius: 12px;
+    background: var(--cielo);
+}
+.inicio .donaciones__pendiente strong {
+    display: block;
+    margin-bottom: .35rem;
+}
+.inicio .donaciones__pendiente ul {
+    margin: .5rem 0 0;
+    padding-left: 1.25rem;
+}
+.inicio .donaciones__pendiente li + li { margin-top: .25rem; }
+.inicio .donaciones__pendiente p { margin: .35rem 0 0; }
+.inicio .donaciones__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.inicio .donaciones__lista li {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 48px;
+    padding: .6rem .75rem;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: var(--crema);
+    font-weight: 700;
+}
+.inicio .donaciones__lista span { font-size: 1.25rem; }
+
+@media (min-width: 700px) {
+    .inicio .donaciones__opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- Comentarios y formulario ---------- */
 .inicio .comentarios { display: grid; gap: 1rem; margin-bottom: 2rem; }
 .inicio .comentario { margin: 0; padding: 1.25rem; background: #fff; border-radius: 14px; border-left: 6px solid var(--turquesa); }
