@@ -67,6 +67,19 @@ CREATE TABLE IF NOT EXISTS comentarios (
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_comentarios_aprobados_fecha (aprobado, creado_en)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS solicitudes_voluntariado (
+  id_solicitud INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(150) NOT NULL,
+  telefono VARCHAR(10) NOT NULL,
+  area VARCHAR(60) NOT NULL,
+  disponibilidad VARCHAR(120) NOT NULL,
+  experiencia TEXT NULL,
+  estado ENUM('Pendiente', 'Contactado', 'Aceptado', 'No aceptado')
+    NOT NULL DEFAULT 'Pendiente',
+  creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
 SQL;
 
     foreach (array_filter(explode(';', $sqlSchema), 'trim') as $sentencia) {

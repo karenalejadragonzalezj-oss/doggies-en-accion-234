@@ -1267,3 +1267,193 @@ body > footer {
         text-align: center;
     }
 }
+
+/* ---------- Voluntariado ---------- */
+.voluntariado__cabecera {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.voluntariado__cabecera h1,
+.voluntariado__intro h2 {
+    max-width: none;
+    margin: .35rem 0 1rem;
+}
+
+.voluntariado__cabecera > p:last-child,
+.voluntariado__intro > p:last-child {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--tinta-suave);
+    font-size: 1.08rem;
+}
+
+.voluntariado__seccion {
+    padding-top: 2rem;
+}
+
+.voluntariado__tabla-contenedor {
+    overflow-x: auto;
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .07);
+}
+
+.voluntariado__tabla {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.voluntariado__tabla caption {
+    padding: 1rem 1.25rem;
+    color: var(--tinta-suave);
+    text-align: left;
+}
+
+.voluntariado__tabla th,
+.voluntariado__tabla td {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--linea);
+    vertical-align: top;
+}
+
+.voluntariado__tabla thead th {
+    background: var(--cielo);
+    border-top: 0;
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+}
+
+.voluntariado__tabla tbody th {
+    min-width: 155px;
+    font-family: var(--fuente-titulo);
+}
+
+.voluntariado__tabla tbody tr:nth-child(even) {
+    background: #f8fbfc;
+}
+
+.voluntariado__nota {
+    color: var(--tinta-suave);
+    font-size: .92rem;
+}
+
+.voluntariado__registro {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+}
+
+.voluntariado__intro {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.voluntariado__formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.voluntariado__campo {
+    display: grid;
+    align-content: start;
+    gap: .4rem;
+}
+
+.voluntariado__campo label {
+    font-weight: 700;
+}
+
+.voluntariado__campo label span,
+.voluntariado__campo small {
+    color: var(--tinta-suave);
+    font-weight: 400;
+}
+
+.voluntariado__campo input,
+.voluntariado__campo select,
+.voluntariado__campo textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: .7rem .85rem;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tinta);
+    font: inherit;
+}
+
+.voluntariado__campo textarea {
+    resize: vertical;
+}
+
+.voluntariado__campo input:focus,
+.voluntariado__campo select:focus,
+.voluntariado__campo textarea:focus {
+    outline: 3px solid rgba(45, 184, 208, .25);
+    border-color: var(--turquesa);
+}
+
+.voluntariado__campo--completo,
+.voluntariado__consentimiento,
+.voluntariado__enviar {
+    grid-column: 1 / -1;
+}
+
+.voluntariado__consentimiento {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+}
+
+.voluntariado__consentimiento input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: .2rem;
+    accent-color: var(--turquesa);
+}
+
+.voluntariado__enviar {
+    justify-self: start;
+}
+
+.voluntariado__aviso {
+    margin: 1rem 0;
+    padding: .9rem 1rem;
+    border-radius: 10px;
+}
+
+.voluntariado__aviso--ok {
+    background: #e8f7ed;
+    color: #155b32;
+}
+
+.voluntariado__aviso--error {
+    background: #fff0ed;
+    color: #8a2d20;
+}
+
+@media (max-width: 620px) {
+    .voluntariado__formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .voluntariado__campo--completo,
+    .voluntariado__consentimiento,
+    .voluntariado__enviar {
+        grid-column: auto;
+    }
+
+    .voluntariado__enviar {
+        width: 100%;
+    }
+}

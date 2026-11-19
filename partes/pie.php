@@ -5,6 +5,7 @@
             <nav aria-label="Enlaces del pie">
                 <a href="<?= e($rutaBase ?? '') ?>perros.php">Perritos</a>
                 <a href="<?= e($rutaBase ?? '') ?>adoptar/como_adoptar.php">Cómo adoptar</a>
+                <a href="<?= e($rutaBase ?? '') ?>voluntariado.php">Ser voluntario</a>
                 <a href="<?= e($rutaBase ?? '') ?>donar.php">Donar</a>
                 <a href="<?= e($rutaBase ?? '') ?>login/registro.php">Crear cuenta</a>
             </nav>

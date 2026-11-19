@@ -27,6 +27,7 @@ $menu = [
         ['solicitud.php', '✍️', 'Iniciar solicitud'],
     ],
     'Ayudar' => [
+        ['voluntariado.php', '🐾', 'Ser voluntario'],
         ['donar.php', '🎁', 'Donar'],
         ['plan-c.php', '🩺', 'Plan C'],
     ],

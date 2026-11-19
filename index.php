@@ -40,6 +40,7 @@ require __DIR__ . '/partes/encabezado.php';
                 <div class="acciones">
                     <a class="boton" href="perros.php">Ver perritos</a>
                     <a class="boton boton-secundario" href="donar.php">Quiero donar</a>
+                    <a class="boton boton-secundario" href="voluntariado.php">Quiero ser voluntario</a>
                 </div>
             </div>
 
