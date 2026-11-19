@@ -827,6 +827,219 @@ footer {
 .inicio .donar__accion { padding: 1.5rem; border: 2px dashed #16879b; border-radius: 14px; background: #fff; }
 .inicio .donar__accion p { font-weight: 600; }
 
+/* ---------- Apartados de donaciones ---------- */
+.inicio .donaciones__etiqueta {
+    margin: 0 0 .35rem;
+    color: #16879b;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.inicio .donaciones__opciones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+.inicio .donaciones__tarjeta {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(41, 41, 41, .06);
+}
+.inicio .donaciones__icono {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--cielo);
+    font-size: 1.65rem;
+}
+.inicio .donaciones__tipo {
+    margin: 1rem 0 .15rem;
+    color: #16879b;
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.inicio .donaciones__tarjeta h3 {
+    margin: 0 0 .6rem;
+    font-size: 1.5rem;
+}
+.inicio .donaciones__tarjeta > p:not(.donaciones__tipo) {
+    color: var(--tinta-suave);
+}
+.inicio .donaciones__pendiente {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed #16879b;
+    border-radius: 12px;
+    background: var(--cielo);
+}
+.inicio .donaciones__pendiente strong {
+    display: block;
+    margin-bottom: .35rem;
+}
+.inicio .donaciones__pendiente ul {
+    margin: .5rem 0 0;
+    padding-left: 1.25rem;
+}
+.inicio .donaciones__pendiente li + li { margin-top: .25rem; }
+.inicio .donaciones__pendiente p { margin: .35rem 0 0; }
+.inicio .donaciones__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.inicio .donaciones__lista li {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 48px;
+    padding: .6rem .75rem;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: var(--crema);
+    font-weight: 700;
+}
+.inicio .donaciones__lista span { font-size: 1.25rem; }
+
+@media (min-width: 700px) {
+    .inicio .donaciones__opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.inicio .donaciones__boton {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: .25rem;
+}
+
+.inicio .donacion-formulario {
+    width: min(680px, calc(100% - 32px));
+    margin: 2rem auto 3.5rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(41, 41, 41, .08);
+}
+
+.inicio .donacion-formulario__cabecera {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.inicio .donacion-formulario__icono {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: 2.5rem;
+}
+
+.inicio .donacion-formulario__cabecera h2 {
+    margin: 0;
+}
+
+.inicio .donacion-formulario__cabecera p {
+    margin: .5rem 0 0;
+    color: var(--tinta-suave);
+}
+
+.inicio .donacion-formulario__mensaje {
+    margin: 0 0 1.25rem;
+    padding: .9rem 1rem;
+    border-radius: 10px;
+    background: #e8f7ed;
+    color: #155b32;
+    font-weight: 700;
+}
+
+.inicio .donacion-formulario__mensaje--error {
+    background: #fff0ed;
+    color: #8a2d20;
+}
+
+.inicio .donacion-formulario__campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.inicio .donacion-formulario__campo {
+    display: grid;
+    align-content: start;
+    gap: .4rem;
+}
+
+.inicio .donacion-formulario__campo label {
+    font-weight: 700;
+}
+
+.inicio .donacion-formulario__campo label span {
+    color: #b42318;
+}
+
+.inicio .donacion-formulario__campo input,
+.inicio .donacion-formulario__campo select {
+    width: 100%;
+    min-height: 48px;
+    padding: .7rem .85rem;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tinta);
+    font: inherit;
+}
+
+.inicio .donacion-formulario__campo input:focus,
+.inicio .donacion-formulario__campo select:focus {
+    outline: 3px solid rgba(45, 184, 208, .25);
+    border-color: var(--turquesa);
+}
+
+.inicio .donacion-formulario__campo--completo,
+.inicio .donacion-formulario__enviar,
+.inicio .donacion-formulario__regresar {
+    grid-column: 1 / -1;
+}
+
+.inicio .donacion-formulario__campo[hidden] {
+    display: none;
+}
+
+.inicio .donacion-formulario__enviar {
+    justify-self: stretch;
+    margin-top: .25rem;
+}
+
+.inicio .donacion-formulario__regresar {
+    display: block;
+    width: fit-content;
+    margin: 1.25rem auto 0;
+}
+
+@media (max-width: 620px) {
+    .inicio .donacion-formulario {
+        width: calc(100% - 32px);
+        margin-bottom: 2.5rem;
+    }
+
+    .inicio .donacion-formulario__campos {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio .donacion-formulario__campo--completo,
+    .inicio .donacion-formulario__enviar,
+    .inicio .donacion-formulario__regresar {
+        grid-column: 1;
+    }
+}
+
 /* ---------- Comentarios y formulario ---------- */
 .inicio .comentarios { display: grid; gap: 1rem; margin-bottom: 2rem; }
 .inicio .comentario { margin: 0; padding: 1.25rem; background: #fff; border-radius: 14px; border-left: 6px solid var(--turquesa); }
@@ -874,4 +1087,499 @@ footer {
     .inicio .tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .inicio .comentarios { grid-template-columns: repeat(3, 1fr); }
     .inicio .donar { grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+}
+/* =========================================
+   PROCESO DESPUÉS DE LA SOLICITUD
+   DOGGIES EN ACCIÓN 234
+   Colores: azul, negro y blanco
+========================================= */
+
+.proceso-adopcion {
+    width: min(1100px, 90%);
+    margin: 45px auto;
+    padding: clamp(25px, 5vw, 55px);
+    background: #ffffff;
+    border: 1px solid #d7e1eb;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(15, 35, 60, 0.10);
+}
+
+.proceso-adopcion .etiqueta {
+    color: #1769aa;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.proceso-adopcion h1 {
+    max-width: 750px;
+    margin: 12px 0 18px;
+    color: #111827;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+}
+
+.proceso-adopcion .introduccion {
+    max-width: 700px;
+    margin-bottom: 35px;
+    color: #596579;
+    font-size: 17px;
+}
+
+/* TARJETAS DE LOS PASOS */
+
+.pasos-adopcion {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.paso-adopcion {
+    position: relative;
+    padding: 28px 22px;
+    background: #f0f6fc;
+    border: 1px solid #d5e5f4;
+    border-top: 5px solid #1769aa;
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.paso-adopcion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 105, 170, 0.13);
+}
+
+.numero-paso {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: #1769aa;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.icono-paso {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 20px;
+    background: #1769aa;
+    border-radius: 15px;
+    font-size: 29px;
+}
+
+.paso-adopcion h2 {
+    margin: 0 0 12px;
+    color: #111827;
+    font-size: 21px;
+}
+
+.paso-adopcion p {
+    margin: 0;
+    color: #596579;
+    line-height: 1.7;
+}
+
+/* AVISO FINAL */
+
+.aviso-adopcion {
+    margin: 35px 0 25px;
+    padding: 28px;
+    background: #111827;
+    border-left: 6px solid #267fbd;
+    border-radius: 15px;
+    color: #ffffff;
+}
+
+.aviso-adopcion h2 {
+    margin: 0 0 12px;
+    color: #ffffff;
+}
+
+.aviso-adopcion p {
+    margin: 0;
+    color: #e5edf6;
+    line-height: 1.7;
+}
+
+/* BOTONES */
+
+.proceso-adopcion > .boton {
+    margin: 8px 8px 0 0;
+    background: #1769aa;
+    border: 2px solid #1769aa;
+    color: #ffffff;
+}
+
+.proceso-adopcion > .boton:hover {
+    background: #0e4f86;
+    border-color: #0e4f86;
+}
+
+.proceso-adopcion > .boton-secundario {
+    background: #ffffff;
+    border: 2px solid #111827;
+    color: #111827;
+}
+
+.proceso-adopcion > .boton-secundario:hover {
+    background: #111827;
+    border-color: #111827;
+    color: #ffffff;
+}
+
+/* PIE DE PÁGINA */
+
+body > footer {
+    background: #111827;
+    color: #ffffff;
+    padding: 25px;
+}
+
+/* TABLET Y CELULAR */
+
+@media (max-width: 750px) {
+    .pasos-adopcion {
+        grid-template-columns: 1fr;
+    }
+
+    .proceso-adopcion {
+        width: 92%;
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    .paso-adopcion {
+        padding: 25px 20px;
+    }
+
+    .aviso-adopcion {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .proceso-adopcion > .boton {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+    }
+}
+
+/* =========================================
+   FORMULARIO DE SOLICITUD DE ADOPCIÓN
+========================================= */
+
+.formulario-solicitud {
+    width: min(680px, 92%);
+    margin: 45px auto;
+    padding: clamp(25px, 5vw, 45px);
+    background: #ffffff;
+    border: 1px solid #d7e1eb;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(15, 35, 60, 0.12);
+}
+
+.solicitud-cabecera {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.solicitud-icono {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.formulario-solicitud .etiqueta {
+    color: #1769aa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.formulario-solicitud h1 {
+    max-width: none;
+    margin: 10px 0 15px;
+    color: #111827;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.descripcion-solicitud {
+    color: #657386;
+    line-height: 1.7;
+}
+
+.formulario-solicitud form {
+    display: grid;
+    gap: 18px;
+}
+
+.campo-solicitud {
+    display: grid;
+    gap: 7px;
+}
+
+.campo-solicitud label {
+    color: #111827;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.campo-solicitud input,
+.campo-solicitud select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbd8e6;
+    border-radius: 10px;
+    background: #f8fbff;
+    color: #171b24;
+    font: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.campo-solicitud input:focus,
+.campo-solicitud select:focus {
+    outline: none;
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, .15);
+    background: #ffffff;
+}
+
+.campo-solicitud input::placeholder {
+    color: #8995a5;
+}
+
+.boton-enviar-solicitud {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #1769aa;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.boton-enviar-solicitud:hover {
+    background: #0e4f86;
+}
+
+.formulario-solicitud .regresar {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 11px 18px;
+    background: #111827;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.formulario-solicitud .regresar:hover {
+    background: #303d50;
+}
+
+@media (max-width: 600px) {
+    .formulario-solicitud {
+        width: 92%;
+        margin: 25px auto;
+        padding: 25px 19px;
+    }
+
+    .formulario-solicitud .regresar {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ---------- Voluntariado ---------- */
+.voluntariado__cabecera {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.voluntariado__cabecera h1,
+.voluntariado__intro h2 {
+    max-width: none;
+    margin: .35rem 0 1rem;
+}
+
+.voluntariado__cabecera > p:last-child,
+.voluntariado__intro > p:last-child {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--tinta-suave);
+    font-size: 1.08rem;
+}
+
+.voluntariado__seccion {
+    padding-top: 2rem;
+}
+
+.voluntariado__tabla-contenedor {
+    overflow-x: auto;
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .07);
+}
+
+.voluntariado__tabla {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.voluntariado__tabla caption {
+    padding: 1rem 1.25rem;
+    color: var(--tinta-suave);
+    text-align: left;
+}
+
+.voluntariado__tabla th,
+.voluntariado__tabla td {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--linea);
+    vertical-align: top;
+}
+
+.voluntariado__tabla thead th {
+    background: var(--cielo);
+    border-top: 0;
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+}
+
+.voluntariado__tabla tbody th {
+    min-width: 155px;
+    font-family: var(--fuente-titulo);
+}
+
+.voluntariado__tabla tbody tr:nth-child(even) {
+    background: #f8fbfc;
+}
+
+.voluntariado__nota {
+    color: var(--tinta-suave);
+    font-size: .92rem;
+}
+
+.voluntariado__registro {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+}
+
+.voluntariado__intro {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.voluntariado__formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.voluntariado__campo {
+    display: grid;
+    align-content: start;
+    gap: .4rem;
+}
+
+.voluntariado__campo label {
+    font-weight: 700;
+}
+
+.voluntariado__campo label span,
+.voluntariado__campo small {
+    color: var(--tinta-suave);
+    font-weight: 400;
+}
+
+.voluntariado__campo input,
+.voluntariado__campo select,
+.voluntariado__campo textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: .7rem .85rem;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tinta);
+    font: inherit;
+}
+
+.voluntariado__campo textarea {
+    resize: vertical;
+}
+
+.voluntariado__campo input:focus,
+.voluntariado__campo select:focus,
+.voluntariado__campo textarea:focus {
+    outline: 3px solid rgba(45, 184, 208, .25);
+    border-color: var(--turquesa);
+}
+
+.voluntariado__campo--completo,
+.voluntariado__consentimiento,
+.voluntariado__enviar {
+    grid-column: 1 / -1;
+}
+
+.voluntariado__consentimiento {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+}
+
+.voluntariado__consentimiento input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: .2rem;
+    accent-color: var(--turquesa);
+}
+
+.voluntariado__enviar {
+    justify-self: start;
+}
+
+.voluntariado__aviso {
+    margin: 1rem 0;
+    padding: .9rem 1rem;
+    border-radius: 10px;
+}
+
+.voluntariado__aviso--ok {
+    background: #e8f7ed;
+    color: #155b32;
+}
+
+.voluntariado__aviso--error {
+    background: #fff0ed;
+    color: #8a2d20;
+}
+
+@media (max-width: 620px) {
+    .voluntariado__formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .voluntariado__campo--completo,
+    .voluntariado__consentimiento,
+    .voluntariado__enviar {
+        grid-column: auto;
+    }
+
+    .voluntariado__enviar {
+        width: 100%;
+    }
 }

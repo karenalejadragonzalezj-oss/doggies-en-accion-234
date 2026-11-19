@@ -8,6 +8,8 @@ if (!function_exists('e')) {
 
 $titulo = isset($titulo) ? $titulo . ' · Doggies en Acción 234' : 'Doggies en Acción 234';
 $descripcion = $descripcion ?? 'Doggies en Acción 234: adopta un perrito, dona o ayuda a la comunidad del CBTis 234.';
+$rutaScript = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+$rutaBase = strpos($rutaScript, '/adoptar/') !== false ? '../' : '';
 
 $rutaLogo = null;
 foreach (['img/logo.png', 'img/logo.jpg', 'img/logo.webp', 'img/logo.svg'] as $candidato) {
@@ -21,23 +23,26 @@ $menu = [
     'Adoptar' => [
         ['perros.php', '🐶', 'Ver perritos'],
         ['nuevos_integrantes.php', '🆕', 'Nuevos integrantes'],
-        ['como_adoptar.php', '📋', 'Cómo adoptar'],
-        ['adopcion.php', '✍️', 'Iniciar solicitud'],
+        ['adoptar/como_adoptar.php', '📋', 'Cómo adoptar'],
+        ['solicitud.php', '✍️', 'Iniciar solicitud'],
     ],
     'Ayudar' => [
+        ['voluntariado.php', '🐾', 'Ser voluntario'],
         ['donar.php', '🎁', 'Donar'],
+        ['plan-c.php', '🩺', 'Plan C'],
     ],
     'Comunidad' => [
         ['index.php#comentarios', '💬', 'Comentarios'],
-        ['registro.php', '👤', 'Crear cuenta'],
+        ['login/registro.php', '👤', 'Crear cuenta'],
     ],
 ];
 
 $paginaActual = $paginaActualOverride ?? basename($_SERVER['SCRIPT_NAME'] ?? '');
 $grupoAbierto = array_key_first($menu);
+
 foreach ($menu as $nombreGrupo => $opciones) {
     foreach ($opciones as $opcion) {
-        if ($opcion[0] === $paginaActual) {
+        if (basename($opcion[0]) === $paginaActual) {
             $grupoAbierto = $nombreGrupo;
             break 2;
         }
@@ -55,15 +60,15 @@ foreach ($menu as $nombreGrupo => $opciones) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css?v=5">
+    <link rel="stylesheet" href="<?= e($rutaBase) ?>css/estilos.css?v=6">
 </head>
 <body class="inicio">
     <a class="salto" href="#contenido">Saltar al contenido</a>
     <header class="encabezado">
         <div class="encabezado__interior">
-            <a class="logo" href="index.php">
+            <a class="logo" href="<?= e($rutaBase) ?>index.php">
                 <?php if ($rutaLogo !== null): ?>
-                    <img class="logo__img" src="<?= e($rutaLogo) ?>" alt="" width="44" height="44">
+                    <img class="logo__img" src="<?= e($rutaBase . $rutaLogo) ?>" alt="" width="44" height="44">
                 <?php else: ?>
                     <span class="logo__emoji" aria-hidden="true">🐾</span>
                 <?php endif; ?>
@@ -79,7 +84,7 @@ foreach ($menu as $nombreGrupo => $opciones) {
                         <details class="menu__grupo"<?= $nombreGrupo === $grupoAbierto ? ' open' : '' ?>>
                             <summary class="menu__titulo"><?= e($nombreGrupo) ?></summary>
                             <?php foreach ($opciones as [$enlace, $icono, $texto]): ?>
-                                <a href="<?= e($enlace) ?>"<?= $enlace === $paginaActual ? ' aria-current="page"' : '' ?>>
+                                <a href="<?= e($rutaBase . $enlace) ?>"<?= basename($enlace) === $paginaActual ? ' aria-current="page"' : '' ?>>
                                     <span class="menu__icono" aria-hidden="true"><?= e($icono) ?></span>
                                     <?= e($texto) ?>
                                 </a>

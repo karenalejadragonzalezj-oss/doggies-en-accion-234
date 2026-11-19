@@ -38,11 +38,27 @@ CREATE TABLE IF NOT EXISTS perros (
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS comentarios (
-  id_comentario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nombre_autor VARCHAR(80) NOT NULL,
-  mensaje VARCHAR(500) NOT NULL,
-  aprobado BOOLEAN NOT NULL DEFAULT FALSE,
-  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_comentarios_aprobados_fecha (aprobado, creado_en)
+CREATE TABLE IF NOT EXISTS solicitudes_adopcion (
+  id_solicitud INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(150) NOT NULL,
+  telefono VARCHAR(20) NOT NULL,
+  perrito VARCHAR(100) NULL,
+  motivo TEXT NOT NULL,
+  estado ENUM('Pendiente', 'Aprobada', 'Rechazada')
+    NOT NULL DEFAULT 'Pendiente',
+  creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS solicitudes_voluntariado (
+  id_solicitud INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(150) NOT NULL,
+  telefono VARCHAR(10) NOT NULL,
+  area VARCHAR(60) NOT NULL,
+  disponibilidad VARCHAR(120) NOT NULL,
+  experiencia TEXT NULL,
+  estado ENUM('Pendiente', 'Contactado', 'Aceptado', 'No aceptado')
+    NOT NULL DEFAULT 'Pendiente',
+  creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
