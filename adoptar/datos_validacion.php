@@ -1,5 +1,101 @@
 <?php
 
+function iniciarSesionFormulario()
+{
+    $estadoSesion = session_status();
+    if ($estadoSesion === PHP_SESSION_DISABLED) {
+        throw new RuntimeException('Las sesiones no están disponibles para proteger el formulario.');
+    }
+
+    if ($estadoSesion === PHP_SESSION_NONE && !session_start()) {
+        throw new RuntimeException('No se pudo iniciar la sesión del formulario.');
+    }
+}
+
+function crearTokenFormulario($formulario)
+{
+    iniciarSesionFormulario();
+
+    $ahora = microtime(true);
+    $tokens = $_SESSION['_tokens_formulario'][$formulario] ?? [];
+
+    foreach ($tokens as $token => $creadoEn) {
+        if ($ahora - $creadoEn > 3600) {
+            unset($tokens[$token]);
+        }
+    }
+
+    $token = bin2hex(random_bytes(32));
+    $tokens[$token] = $ahora;
+
+    while (count($tokens) > 10) {
+        array_shift($tokens);
+    }
+
+    $_SESSION['_tokens_formulario'][$formulario] = $tokens;
+
+    return $token;
+}
+
+function validarProteccionFormulario($formulario, $token, $honeypot = '')
+{
+    iniciarSesionFormulario();
+
+    if (!is_string($honeypot) || trim($honeypot) !== '') {
+        return 'spam';
+    }
+
+    if (!is_string($token)) {
+        return 'token';
+    }
+
+    $tokens = $_SESSION['_tokens_formulario'][$formulario] ?? [];
+    $creadoEn = null;
+
+    foreach ($tokens as $tokenGuardado => $marcaTiempo) {
+        if (hash_equals($tokenGuardado, $token)) {
+            $creadoEn = $marcaTiempo;
+            unset($tokens[$tokenGuardado]);
+            break;
+        }
+    }
+
+    $_SESSION['_tokens_formulario'][$formulario] = $tokens;
+
+    if ($creadoEn === null) {
+        return 'token';
+    }
+
+    $ahora = microtime(true);
+    if ($ahora - $creadoEn < 2 || $ahora - $creadoEn > 3600) {
+        return 'tiempo';
+    }
+
+    $intentos = $_SESSION['_intentos_formulario'][$formulario] ?? [];
+    $intentos = array_values(array_filter(
+        $intentos,
+        static function ($marcaTiempo) use ($ahora) {
+            return $ahora - $marcaTiempo < 600;
+        }
+    ));
+
+    if (count($intentos) >= 5) {
+        $_SESSION['_intentos_formulario'][$formulario] = $intentos;
+        return 'frecuencia';
+    }
+
+    if ($intentos !== [] && $ahora - end($intentos) < 2) {
+        $intentos[] = $ahora;
+        $_SESSION['_intentos_formulario'][$formulario] = $intentos;
+        return 'frecuencia';
+    }
+
+    $intentos[] = $ahora;
+    $_SESSION['_intentos_formulario'][$formulario] = $intentos;
+
+    return null;
+}
+
 function validarTelefono($telefono)
 {
     if (!is_string($telefono)) {

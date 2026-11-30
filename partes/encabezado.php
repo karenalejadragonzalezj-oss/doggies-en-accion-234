@@ -60,7 +60,8 @@ foreach ($menu as $nombreGrupo => $opciones) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e($rutaBase) ?>css/estilos.css?v=6">
+    <link rel="stylesheet" href="<?= e($rutaBase) ?>css/estilos.css?v=7">
+    <script src="<?= e($rutaBase) ?>js/validaciones-formularios.js" defer></script>
 </head>
 <body class="inicio">
     <a class="salto" href="#contenido">Saltar al contenido</a>

@@ -1,64 +1,7 @@
 <?php
-require_once __DIR__ . '/datos_validacion.php';
-require_once __DIR__ . '/conexion.php';
-
-$nombre = '';
-$correo = '';
-$telefono = '';
-$perrito = '';
-$motivo = '';
-$mensajeValidacion = '';
-$validacionExitosa = false;
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nombre = isset($_POST['nombre']) && is_string($_POST['nombre']) ? trim($_POST['nombre']) : '';
-    $correo = isset($_POST['correo']) && is_string($_POST['correo']) ? trim($_POST['correo']) : '';
-    $telefono = isset($_POST['telefono']) && is_string($_POST['telefono']) ? trim($_POST['telefono']) : '';
-    $perrito = isset($_POST['perrito']) && is_string($_POST['perrito']) ? trim($_POST['perrito']) : '';
-    $motivo = isset($_POST['motivo']) && is_string($_POST['motivo']) ? trim($_POST['motivo']) : '';
-
-    if (!empty($_POST['sitio_web'])) {
-        $mensajeValidacion = 'Solicitud enviada de forma incorrecta.';
-        $validacionExitosa = false;
-    } else {
-        $validarNombre = validarNombre($nombre);
-        $validarCorreo = validarCorreo($correo);
-        $validarTelefono = validarTelefono($telefono);
-        $validarMotivo = validarTextoPersonal($motivo);
-    if ($validarNombre && $validarCorreo && $validarTelefono && $validarMotivo) {
-
-    try {
-
-            $consulta = $pdo->prepare(
-            'INSERT INTO solicitudes_adopcion
-            (nombre, correo, telefono, perrito, motivo)
-            VALUES
-            (:nombre, :correo, :telefono, :perrito, :motivo)'
-        );
-
-          $consulta->execute([
-            ':nombre' => $nombre,
-            ':correo' => $correo,
-            ':telefono' => $telefono,
-            ':perrito' => $perrito,
-         ':motivo' => $motivo
-        ]);
-
-          $mensajeValidacion = 'Solicitud enviada correctamente.';
-          $validacionExitosa = true;
-
-        } catch (PDOException $error) {
-
-           error_log($error->getMessage());
-
-           $mensajeValidacion = $error->getMessage();
-           $validacionExitosa = false;
-        }
-        }else {
-            $mensajeValidacion = 'Revisá los datos ingresados: nombre, correo, teléfono y motivo deben ser válidos.';
-            $validacionExitosa = false;
-        }
-    }
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    header('Location: solicitud.php', true, 303);
+    exit;
 }
 ?>
 <!doctype html>

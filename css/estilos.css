@@ -524,6 +524,39 @@ footer {
     }
 }
 
+.mensaje-validacion,
+.error-campo {
+    display: block;
+    margin: 0.15rem 0 0;
+    color: #a32121;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.mensaje-validacion[hidden] {
+    display: none;
+}
+
+form[data-validacion] input[aria-invalid="true"],
+form[data-validacion] select[aria-invalid="true"],
+form[data-validacion] textarea[aria-invalid="true"] {
+    border-color: #a32121;
+    box-shadow: 0 0 0 3px rgba(163, 33, 33, 0.12);
+}
+
+.campo-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.voluntariado__campo .mensaje-validacion,
+.voluntariado__campo .error-campo {
+    color: #a32121;
+}
+
 .filtros-perros {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

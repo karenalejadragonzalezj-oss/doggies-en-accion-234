@@ -1,15 +1,53 @@
 <?php
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+require_once __DIR__ . '/adoptar/datos_validacion.php';
+iniciarSesionFormulario();
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     header('Location: voluntariado.php');
     exit;
 }
 
-$nombre = trim($_POST['nombre'] ?? '');
-$correo = trim($_POST['correo'] ?? '');
-$telefono = trim($_POST['telefono'] ?? '');
-$area = trim($_POST['area'] ?? '');
-$disponibilidad = trim($_POST['disponibilidad'] ?? '');
-$experiencia = trim($_POST['experiencia'] ?? '');
+$leerCampo = static function ($campo) {
+    return is_string($_POST[$campo] ?? null) ? trim($_POST[$campo]) : '';
+};
+
+$valores = [
+    'nombre' => $leerCampo('nombre'),
+    'correo' => $leerCampo('correo'),
+    'telefono' => $leerCampo('telefono'),
+    'area' => $leerCampo('area'),
+    'disponibilidad' => $leerCampo('disponibilidad'),
+    'experiencia' => $leerCampo('experiencia'),
+    'consentimiento' => $leerCampo('consentimiento'),
+];
+
+$errorProteccion = validarProteccionFormulario(
+    'registro-voluntariado',
+    $_POST['token_formulario'] ?? null,
+    $_POST['sitio_web'] ?? ''
+);
+
+if ($errorProteccion !== null) {
+    $_SESSION['_voluntariado_formulario'] = [
+        'mensaje' => 'No se pudo validar la inscripción. Recarga el formulario e inténtalo nuevamente.',
+        'valores' => [],
+        'errores' => [],
+    ];
+    header('Location: voluntariado.php?registro=datos#registro');
+    exit;
+}
+
+$errores = [];
+if (!validarNombre($valores['nombre'])) {
+    $errores['nombre'] = 'Escribe un nombre válido de hasta 100 caracteres.';
+}
+if (!validarCorreo($valores['correo']) || strlen($valores['correo']) > 150) {
+    $errores['correo'] = 'Escribe un correo electrónico válido de máximo 150 caracteres.';
+}
+if (!preg_match('/^[0-9]{10}$/', $valores['telefono']) || !validarTelefono($valores['telefono'])) {
+    $errores['telefono'] = 'Ingresa un teléfono celular válido de 10 dígitos.';
+}
+
 $areasPermitidas = [
     'Paseos y convivencia',
     'Limpieza y bienestar',
@@ -17,19 +55,27 @@ $areasPermitidas = [
     'Difusión y creatividad',
     'Otra o varias actividades',
 ];
-
+if (!in_array($valores['area'], $areasPermitidas, true)) {
+    $errores['area'] = 'Selecciona una actividad válida.';
+}
+if (!preg_match('/^.{2,120}$/us', $valores['disponibilidad']) || contieneSpam($valores['disponibilidad'])) {
+    $errores['disponibilidad'] = 'Describe tu disponibilidad en 2 a 120 caracteres, sin enlaces.';
+}
 if (
-    $nombre === '' ||
-    mb_strlen($nombre) > 100 ||
-    !filter_var($correo, FILTER_VALIDATE_EMAIL) ||
-    mb_strlen($correo) > 150 ||
-    !preg_match('/^[0-9]{10}$/', $telefono) ||
-    !in_array($area, $areasPermitidas, true) ||
-    $disponibilidad === '' ||
-    mb_strlen($disponibilidad) > 120 ||
-    mb_strlen($experiencia) > 1000 ||
-    ($_POST['consentimiento'] ?? '') !== '1'
+    $valores['experiencia'] !== ''
+    && !validarTextoPersonal($valores['experiencia'])
 ) {
+    $errores['experiencia'] = 'La respuesta opcional debe tener entre 10 y 1000 caracteres, sin enlaces.';
+}
+if ($valores['consentimiento'] !== '1') {
+    $errores['consentimiento'] = 'Necesitamos tu autorización para dar seguimiento a la inscripción.';
+}
+
+if ($errores !== []) {
+    $_SESSION['_voluntariado_formulario'] = [
+        'valores' => $valores,
+        'errores' => $errores,
+    ];
     header('Location: voluntariado.php?registro=datos#registro');
     exit;
 }
@@ -44,18 +90,23 @@ try {
             (:nombre, :correo, :telefono, :area, :disponibilidad, :experiencia)'
     );
     $consulta->execute([
-        ':nombre' => $nombre,
-        ':correo' => $correo,
-        ':telefono' => $telefono,
-        ':area' => $area,
-        ':disponibilidad' => $disponibilidad,
-        ':experiencia' => $experiencia !== '' ? $experiencia : null,
+        ':nombre' => $valores['nombre'],
+        ':correo' => $valores['correo'],
+        ':telefono' => $valores['telefono'],
+        ':area' => $valores['area'],
+        ':disponibilidad' => $valores['disponibilidad'],
+        ':experiencia' => $valores['experiencia'] !== '' ? $valores['experiencia'] : null,
     ]);
 } catch (PDOException $error) {
     error_log($error->getMessage());
+    $_SESSION['_voluntariado_formulario'] = [
+        'mensaje' => 'No pudimos guardar tu inscripción. Inténtalo nuevamente más tarde.',
+        'valores' => $valores,
+        'errores' => [],
+    ];
     header('Location: voluntariado.php?registro=error#registro');
     exit;
-}
+} //ratas unidas jamas seran vencidas
 
 header('Location: voluntariado.php?registro=ok#registro');
 exit;
