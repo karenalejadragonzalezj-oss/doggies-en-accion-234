@@ -1,3 +1,4 @@
+/*Solicitudes.php*/
 <?php
 require_once __DIR__ . '/adoptar/datos_validacion.php';
 iniciarSesionFormulario();
@@ -118,7 +119,33 @@ $tokenFormulario = crearTokenFormulario('solicitud-escolar');
                         <?= isset($errores['telefono']) ? 'aria-invalid="true" aria-describedby="telefono-error"' : '' ?> required>
                     <?php if (isset($errores['telefono'])): ?><small class="error-campo" id="telefono-error"><?= htmlspecialchars($errores['telefono'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?>
                 </div>
+<div class="campo-solicitud">
+    <label for="correo">Correo electrónico</label>
+    <input
+        type="email"
+        id="correo"
+        name="correo"
+        placeholder="ejemplo@correo.com"
+        required>
+</div>
 
+<div class="campo-solicitud">
+    <label for="perrito">Perrito de interés</label>
+    <input
+        type="text"
+        id="perrito"
+        name="perrito"
+        placeholder="Ejemplo: Pinto">
+</div>
+
+<div class="campo-solicitud">
+    <label for="motivo">Motivo de adopción</label>
+    <textarea
+        id="motivo"
+        name="motivo"
+        rows="4"
+        required></textarea>
+</div>
                 <button class="boton boton-enviar-solicitud" type="submit">
                     Enviar solicitud 🐾
                 </button>

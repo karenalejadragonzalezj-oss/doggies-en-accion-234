@@ -1,3 +1,4 @@
+/*datos_validacion.php*/
 <?php
 
 function iniciarSesionFormulario()

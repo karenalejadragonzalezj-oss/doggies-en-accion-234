@@ -1,5 +1,5 @@
+/*Registro.php*/
 <?php
-<<<<<<< HEAD
 require_once __DIR__ . '/conexion.php';
 
 $mensaje = '';
@@ -187,7 +187,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 </body>
 </html>
-=======
-header('Location: login/registro.php', true, 302);
-exit;
->>>>>>> 0facaf7ca9b7a7751e759f3267b396dcf010a96f
