@@ -1,3 +1,4 @@
+/*adopcion.php*/
 <?php
 require_once __DIR__ . '/datos_validacion.php';
 require_once __DIR__ . '/../conexion.php';

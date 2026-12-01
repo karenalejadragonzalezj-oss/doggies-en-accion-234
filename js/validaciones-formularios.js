@@ -1,3 +1,4 @@
+/*validaciones-formularios.js*/
 (() => {
     const formularios = document.querySelectorAll('form[data-validacion]');
 
