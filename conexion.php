@@ -59,6 +59,18 @@ CREATE TABLE IF NOT EXISTS perros (
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS solicitudes_adopcion (
+  id_solicitud INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(150) NOT NULL,
+  telefono VARCHAR(20) NOT NULL,
+  perrito VARCHAR(100) NULL,
+  motivo TEXT NOT NULL,
+  estado ENUM('Pendiente', 'Aprobada', 'Rechazada')
+    NOT NULL DEFAULT 'Pendiente',
+  creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS comentarios (
   id_comentario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   nombre_autor VARCHAR(80) NOT NULL,
@@ -80,10 +92,51 @@ CREATE TABLE IF NOT EXISTS solicitudes_voluntariado (
     NOT NULL DEFAULT 'Pendiente',
   creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS donaciones (
+  id_donacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  apellido VARCHAR(150) NOT NULL,
+  Tipo_donacion ENUM('Apoyo economico', 'Insumos')
+    NOT NULL DEFAULT 'Apoyo economico',
+  detalle VARCHAR(150) NULL,
+  estado ENUM('Pendiente', 'Recibida', 'Cancelada')
+    NOT NULL DEFAULT 'Pendiente',
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
 SQL;
 
     foreach (array_filter(explode(';', $sqlSchema), 'trim') as $sentencia) {
         $conexionInicial->exec($sentencia . ';');
+    }
+
+    $columnasPerros = $conexionInicial
+        ->query('SHOW COLUMNS FROM perros')
+        ->fetchAll(PDO::FETCH_COLUMN, 0);
+    foreach ([
+        'salud' => 'TEXT NULL',
+        'vacunas_aplicadas' => 'TEXT NULL',
+        'vacunas_faltantes' => 'TEXT NULL',
+    ] as $columna => $definicion) {
+        if (!in_array($columna, $columnasPerros, true)) {
+            $conexionInicial->exec("ALTER TABLE perros ADD `$columna` $definicion");
+        }
+    }
+
+    $columnasDonaciones = $conexionInicial
+        ->query('SHOW COLUMNS FROM donaciones')
+        ->fetchAll(PDO::FETCH_COLUMN, 0);
+
+    if (!in_array('detalle', $columnasDonaciones, true)) {
+        $conexionInicial->exec('ALTER TABLE donaciones ADD detalle VARCHAR(150) NULL');
+    }
+
+    if (!in_array('estado', $columnasDonaciones, true)) {
+        $conexionInicial->exec(
+            "ALTER TABLE donaciones
+             ADD estado ENUM('Pendiente', 'Recibida', 'Cancelada')
+             NOT NULL DEFAULT 'Pendiente'"
+        );
     }
 }
 
@@ -101,5 +154,5 @@ try {
     );
 } catch (PDOException $error) {
     error_log($error->getMessage());
-    exit('No se pudo conectar con la base de datos. Revisa que MySQL esté iniciado y que el nombre de la base sea correcto.');
+    exit('No se pudo conectar con la base de datos. Revisa que MySQL esté iniciado y que el nombre de la base sea correcto y aja.');
 }

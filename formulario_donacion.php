@@ -1,6 +1,11 @@
 <?php
 $titulo = 'Formulario de donación';
 $descripcion = 'Registra una donación para apoyar a los perritos de Doggies en Acción 234.';
+require_once __DIR__ . '/adoptar/datos_validacion.php';
+require_once __DIR__ . '/conexion.php';
+iniciarSesionFormulario();
+
+$tokenFormulario = crearTokenFormulario('donacion-publica');
 require __DIR__ . '/partes/encabezado.php';
 
 $mensaje = '';
@@ -19,23 +24,50 @@ $tipoValido = [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nombre = trim((string) ($_POST['nombre'] ?? ''));
-    $apellidos = trim((string) ($_POST['apellidos'] ?? ''));
-    $tipoDonacion = trim((string) ($_POST['tipo_donacion'] ?? ''));
-    $otroInsumo = trim((string) ($_POST['otro_insumo'] ?? ''));
+    $nombre = is_string($_POST['nombre'] ?? null) ? trim($_POST['nombre']) : '';
+    $apellidos = is_string($_POST['apellidos'] ?? null) ? trim($_POST['apellidos']) : '';
+    $tipoDonacion = is_string($_POST['tipo_donacion'] ?? null) ? trim($_POST['tipo_donacion']) : '';
+    $otroInsumo = is_string($_POST['otro_insumo'] ?? null) ? trim($_POST['otro_insumo']) : '';
+    $errorProteccion = validarProteccionFormulario(
+        'donacion-publica',
+        $_POST['token_formulario'] ?? null,
+        $_POST['sitio_web'] ?? ''
+    );
 
-    if (
-        $nombre === '' ||
-        mb_strlen($nombre) > 100 ||
-        $apellidos === '' ||
-        mb_strlen($apellidos) > 100 ||
-        !in_array($tipoDonacion, $tipoValido, true) ||
-        ($tipoDonacion === 'Otros insumos' && ($otroInsumo === '' || mb_strlen($otroInsumo) > 150))
+    if ($errorProteccion !== null) {
+        $mensaje = 'No se pudo validar el formulario. Recárgalo e inténtalo nuevamente.';
+        $esError = true;
+    } elseif (
+        !validarNombre($nombre)
+        || !validarNombre($apellidos)
+        || !in_array($tipoDonacion, $tipoValido, true)
+        || ($tipoDonacion === 'Otros insumos'
+            && ($otroInsumo === '' || !preg_match('/^.{1,150}$/us', $otroInsumo) || contieneSpam($otroInsumo)))
     ) {
         $mensaje = 'Por favor, completa todos los campos obligatorios con información válida.';
         $esError = true;
     } else {
-        $mensaje = '¡Gracias, ' . e($nombre) . '! Hemos registrado tu intención de donar.';
+        $tipoBase = $tipoDonacion === 'Apoyo económico' ? 'Apoyo economico' : 'Insumos';
+        $detalle = $tipoDonacion === 'Otros insumos' ? $otroInsumo : $tipoDonacion;
+
+        try {
+            $consulta = $pdo->prepare(
+                'INSERT INTO donaciones (nombre, apellido, Tipo_donacion, detalle)
+                 VALUES (:nombre, :apellido, :tipo, :detalle)'
+            );
+            $consulta->execute([
+                ':nombre' => $nombre,
+                ':apellido' => $apellidos,
+                ':tipo' => $tipoBase,
+                ':detalle' => $detalle,
+            ]);
+
+            $mensaje = '¡Gracias, ' . e($nombre) . '! Registramos tu intención de donar.';
+        } catch (PDOException $error) {
+            error_log($error->getMessage());
+            $mensaje = 'No pudimos registrar tu intención de donar. Inténtalo más tarde.';
+            $esError = true;
+        }
     }
 }
 ?>
@@ -58,18 +90,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 role="<?= $esError ? 'alert' : 'status' ?>"><?= $mensaje ?></p>
         <?php endif; ?>
 
-        <form class="donacion-formulario__campos" method="post" action="formulario_donacion.php">
+        <form class="donacion-formulario__campos" method="post" action="formulario_donacion.php" data-validacion>
+            <input type="hidden" name="token_formulario" value="<?= e($tokenFormulario) ?>">
+            <div class="campo-honeypot" aria-hidden="true">
+                <label for="sitio_web">Deja este campo vacío</label>
+                <input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+            </div>
             <div class="donacion-formulario__campo">
                 <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
                 <input type="text" id="nombre" name="nombre" maxlength="100"
-                    autocomplete="given-name" placeholder="Escribe tu nombre"
+                    autocomplete="given-name" data-validar-nombre placeholder="Escribe tu nombre"
                     value="<?= e($nombre) ?>" required>
             </div>
 
             <div class="donacion-formulario__campo">
                 <label for="apellidos">Apellidos <span aria-hidden="true">*</span></label>
                 <input type="text" id="apellidos" name="apellidos" maxlength="100"
-                    autocomplete="family-name" placeholder="Escribe tus apellidos"
+                    autocomplete="family-name" data-validar-nombre placeholder="Escribe tus apellidos"
                     value="<?= e($apellidos) ?>" required>
             </div>
 

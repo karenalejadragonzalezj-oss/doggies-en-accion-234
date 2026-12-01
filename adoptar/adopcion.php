@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/datos_validacion.php';
+require_once __DIR__ . '/../conexion.php';
 
 iniciarSesionFormulario();
 
@@ -51,8 +52,28 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
 
         if ($errores === []) {
-            $mensajeValidacion = 'Los datos ingresados son válidos.';
-            $validacionExitosa = true;
+            try {
+                $consulta = $pdo->prepare(
+                    'INSERT INTO solicitudes_adopcion
+                        (nombre, correo, telefono, perrito, motivo)
+                     VALUES
+                        (:nombre, :correo, :telefono, :perrito, :motivo)'
+                );
+                $consulta->execute([
+                    ':nombre' => $nombre,
+                    ':correo' => $correo,
+                    ':telefono' => $telefono,
+                    ':perrito' => $perrito !== '' ? $perrito : null,
+                    ':motivo' => $motivo,
+                ]);
+
+                $mensajeValidacion = 'Solicitud enviada correctamente. El comité revisará tus datos.';
+                $validacionExitosa = true;
+            } catch (PDOException $error) {
+                error_log($error->getMessage());
+                $mensajeValidacion = 'No se pudo guardar la solicitud. Inténtalo nuevamente más tarde.';
+                $validacionExitosa = false;
+            }
         } else {
             $mensajeValidacion = 'Revisa los campos marcados e inténtalo nuevamente.';
             $validacionExitosa = false;

@@ -1,0 +1,248 @@
+:root {
+    color-scheme: light;
+    --ink: #292929;
+    --muted: #606b73;
+    --paper: #f7faf9;
+    --line: #d7e1e4;
+    --teal: #188fa3;
+    --red: #a32121;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem max(1.25rem, calc((100% - 1120px) / 2));
+    background: var(--ink);
+    color: #fff;
+}
+
+.admin-header > a {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-header form,
+.inline-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.admin-main {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 2rem auto 5rem;
+}
+
+.admin-intro,
+.login-card {
+    margin-bottom: 1.5rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.login-card {
+    width: min(440px, 100%);
+    margin: 8vh auto;
+}
+
+.login-card h1,
+.admin-intro h1 {
+    margin: .25rem 0 .5rem;
+    line-height: 1.2;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--teal);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.admin-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .8rem 0;
+    background: var(--paper);
+}
+
+.admin-nav a {
+    padding: .55rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    text-decoration: none;
+}
+
+.admin-section {
+    padding-top: 1rem;
+    scroll-margin-top: 5rem;
+}
+
+.admin-section > h2 {
+    margin-bottom: .75rem;
+}
+
+.admin-card {
+    margin: .75rem 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.admin-card > summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.admin-card h3 {
+    margin: .2rem 0 .5rem;
+}
+
+.admin-card p {
+    overflow-wrap: anywhere;
+}
+
+.admin-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem 1rem;
+    margin-top: 1rem;
+}
+
+.admin-fields label,
+.stack-form label {
+    display: grid;
+    gap: .35rem;
+    font-weight: 700;
+}
+
+.admin-fields textarea,
+.admin-fields label:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+.admin-fields input,
+.admin-fields select,
+.admin-fields textarea,
+.stack-form input,
+.inline-form select {
+    width: 100%;
+    min-width: 0;
+    padding: .7rem .8rem;
+    border: 1px solid #aebcc1;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid rgba(24, 143, 163, .35);
+    outline-offset: 2px;
+}
+
+.button {
+    width: fit-content;
+    padding: .7rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--teal);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button--muted {
+    background: #4a5960;
+}
+
+.button--danger {
+    background: var(--red);
+}
+
+.inline-form {
+    margin-top: 1rem;
+}
+
+.inline-form select {
+    width: auto;
+}
+
+.stack-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.notice {
+    padding: .8rem 1rem;
+    border: 1px solid #a7dce4;
+    border-radius: 10px;
+    background: #eefbfc;
+    color: #205966;
+}
+
+.notice--error {
+    border-color: #dfabab;
+    background: #fff3f3;
+    color: var(--red);
+}
+
+@media (max-width: 640px) {
+    .admin-main {
+        width: min(100% - 1.25rem, 1120px);
+        margin-top: 1rem;
+    }
+
+    .admin-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-fields textarea,
+    .admin-fields label:has(textarea) {
+        grid-column: auto;
+    }
+
+    .inline-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .inline-form select,
+    .inline-form .button {
+        width: 100%;
+    }
+}
