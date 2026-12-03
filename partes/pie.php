@@ -9,7 +9,6 @@
                 <a href="<?= e($rutaBase ?? '') ?>donar.php">Donar</a>
                 <a href="<?= e($rutaBase ?? '') ?>login/registro.php">Crear cuenta</a>
             </nav>
-            <a class="enlace-admin" href="<?= e($rutaBase ?? '') ?>admin/index.php">Acceso de administración</a>
         </div>
     </footer>
     <script>

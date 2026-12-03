@@ -1,4 +1,3 @@
-/*procesar_solicitud.php*/
 <?php
 require_once __DIR__ . '/adoptar/datos_validacion.php';
 iniciarSesionFormulario();

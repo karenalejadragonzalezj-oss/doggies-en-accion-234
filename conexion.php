@@ -75,6 +75,7 @@ CREATE TABLE IF NOT EXISTS comentarios (
   id_comentario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   nombre_autor VARCHAR(80) NOT NULL,
   mensaje VARCHAR(500) NOT NULL,
+  valoracion TINYINT UNSIGNED NOT NULL DEFAULT 5,
   aprobado BOOLEAN NOT NULL DEFAULT FALSE,
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_comentarios_aprobados_fecha (aprobado, creado_en)
@@ -121,6 +122,15 @@ SQL;
         if (!in_array($columna, $columnasPerros, true)) {
             $conexionInicial->exec("ALTER TABLE perros ADD `$columna` $definicion");
         }
+    }
+
+    $columnasComentarios = $conexionInicial
+        ->query('SHOW COLUMNS FROM comentarios')
+        ->fetchAll(PDO::FETCH_COLUMN, 0);
+    if (!in_array('valoracion', $columnasComentarios, true)) {
+        $conexionInicial->exec(
+            'ALTER TABLE comentarios ADD valoracion TINYINT UNSIGNED NOT NULL DEFAULT 5'
+        );
     }
 
     $columnasDonaciones = $conexionInicial

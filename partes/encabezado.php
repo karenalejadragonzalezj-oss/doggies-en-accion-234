@@ -60,7 +60,7 @@ foreach ($menu as $nombreGrupo => $opciones) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e($rutaBase) ?>css/estilos.css?v=7">
+    <link rel="stylesheet" href="<?= e($rutaBase) ?>css/estilos.css?v=9">
     <script src="<?= e($rutaBase) ?>js/validaciones-formularios.js" defer></script>
 </head>
 <body class="inicio">
@@ -75,24 +75,32 @@ foreach ($menu as $nombreGrupo => $opciones) {
                 <?php endif; ?>
                 <span>Doggies en Acción 234</span>
             </a>
-            <div class="menu-contenedor">
-                <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
-                    <span>Menú</span>
-                    <span class="menu-boton__barras" aria-hidden="true"></span>
-                </button>
-                <nav id="menu-principal" class="menu" aria-label="Navegación principal">
-                    <?php foreach ($menu as $nombreGrupo => $opciones): ?>
-                        <details class="menu__grupo"<?= $nombreGrupo === $grupoAbierto ? ' open' : '' ?>>
-                            <summary class="menu__titulo"><?= e($nombreGrupo) ?></summary>
-                            <?php foreach ($opciones as [$enlace, $icono, $texto]): ?>
-                                <a href="<?= e($rutaBase . $enlace) ?>"<?= basename($enlace) === $paginaActual ? ' aria-current="page"' : '' ?>>
-                                    <span class="menu__icono" aria-hidden="true"><?= e($icono) ?></span>
-                                    <?= e($texto) ?>
-                                </a>
-                            <?php endforeach; ?>
-                        </details>
-                    <?php endforeach; ?>
-                </nav>
+            <div class="encabezado-acciones">
+                <a class="inicio-sesion" href="<?= e($rutaBase) ?>login/login.php" aria-label="Iniciar sesión" title="Iniciar sesión">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"></circle>
+                        <path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path>
+                    </svg>
+                </a>
+                <div class="menu-contenedor">
+                    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
+                        <span>Menú</span>
+                        <span class="menu-boton__barras" aria-hidden="true"></span>
+                    </button>
+                    <nav id="menu-principal" class="menu" aria-label="Navegación principal">
+                        <?php foreach ($menu as $nombreGrupo => $opciones): ?>
+                            <details class="menu__grupo"<?= $nombreGrupo === $grupoAbierto ? ' open' : '' ?>>
+                                <summary class="menu__titulo"><?= e($nombreGrupo) ?></summary>
+                                <?php foreach ($opciones as [$enlace, $icono, $texto]): ?>
+                                    <a href="<?= e($rutaBase . $enlace) ?>"<?= basename($enlace) === $paginaActual ? ' aria-current="page"' : '' ?>>
+                                        <span class="menu__icono" aria-hidden="true"><?= e($icono) ?></span>
+                                        <?= e($texto) ?>
+                                    </a>
+                                <?php endforeach; ?>
+                            </details>
+                        <?php endforeach; ?>
+                    </nav>
+                </div>
             </div>
         </div>
     </header>

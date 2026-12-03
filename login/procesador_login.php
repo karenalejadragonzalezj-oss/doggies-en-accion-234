@@ -1,6 +1,16 @@
 <?php
-session_start();
-require_once __DIR__ . '/conexion.php';
+$cookiePath = '/';
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => $cookiePath,
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+require_once __DIR__ . '/../conexion.php';
 
 $maxIntentos = 5;
 $tiempoBloqueo = 15;
@@ -64,7 +74,7 @@ try {
         $registro['intentos'] = 0;
     }
 
-    $sql = "SELECT id_usuario AS id, nombre, correo, contrasena_hash
+    $sql = "SELECT id_usuario AS id, nombre, correo, contrasena_hash, rol, activo
             FROM usuarios
             WHERE correo = :correo";
 
@@ -72,7 +82,11 @@ try {
     $stmt->execute([':correo' => $correo]);
     $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($usuario && password_verify($contrasena, (string) $usuario['contrasena_hash'])) {
+    if (
+        $usuario
+        && (int) $usuario['activo'] === 1
+        && password_verify($contrasena, (string) $usuario['contrasena_hash'])
+    ) {
         $stmt = $pdo->prepare("DELETE FROM intentos_login WHERE ip_address = :ip");
         $stmt->execute([':ip' => $ip]);
 
@@ -80,8 +94,9 @@ try {
         $_SESSION['usuario_id'] = (int) $usuario['id'];
         $_SESSION['usuario_nombre'] = (string) $usuario['nombre'];
         $_SESSION['usuario_correo'] = (string) $usuario['correo'];
+        $_SESSION['usuario_rol'] = strtolower((string) $usuario['rol']);
 
-        header('Location: dashboard.php');
+        header('Location: ' . ($_SESSION['usuario_rol'] === 'admin' ? '../admin/index.php' : 'dashboard.php'));
         exit();
     }
 

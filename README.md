@@ -11,7 +11,7 @@ Sitio web responsivo para el refugio escolar Huellitas de Luz: catálogo de perr
 
 En **Ayudar → Ser voluntario** puedes consultar las actividades disponibles e inscribirte. Las solicitudes se guardan en `solicitudes_voluntariado`; la tabla se crea automáticamente al conectar el sitio con la base de datos. También está incluida en `database/schema.sql` para instalaciones nuevas.
 
-Si la base de datos ya existía antes de habilitar los comentarios, importa también `database/actualizar_comentarios.sql` desde phpMyAdmin. La página puede abrirse sin esa tabla, pero no podrá guardar comentarios hasta crearla.
+Los comentarios y su columna de valoración se crean o actualizan automáticamente al conectar el sitio con la base existente; no necesitas importarlos manualmente desde phpMyAdmin.
 
 La conexión predeterminada está configurada en `conexion.php` para MySQL local con el usuario `root` y contraseña vacía. Si tu configuración de MySQL es distinta, actualiza esos valores en ese archivo.
 
@@ -19,8 +19,18 @@ Si ya tenías instalada la base antes de agregar la ficha detallada de cada perr
 
 ## Administración
 
-El panel privado está en `http://localhost/doggies-en-accion-234/admin/`. El enlace discreto también está en el pie del sitio. Permite crear, editar y eliminar fichas de perritos y donativos registrados, además de cambiar el estado de las solicitudes de adopción.
+El panel privado está en `http://localhost/doggies-en-accion-234/admin/`. Permite crear, editar y eliminar fichas de perritos, solicitudes de adopción y donativos registrados, además de actualizar sus estados. En **Comentarios** puedes revisar lo que envía la comunidad, editarlo, publicarlo u ocultarlo, y eliminarlo.
 
-Configura la variable de entorno `DOGGIES_ADMIN_PASSWORD` en Windows con una contraseña larga y única (no la guardes en el repositorio) y reinicia Apache desde XAMPP para que la lea. Por ejemplo, puedes crear una variable de usuario desde PowerShell con `setx DOGGIES_ADMIN_PASSWORD "elige-una-clave-larga-y-unica"`; abre de nuevo el panel de XAMPP después de definirla. El acceso limita intentos fallidos por IP y la sesión administrativa expira tras 30 minutos de inactividad.
+El panel requiere una cuenta activa con rol `admin`. Registra una cuenta desde `login/registro.php` y, desde phpMyAdmin como responsable de la base de datos, asígnale el rol (sustituye el correo por el de esa cuenta):
+
+```sql
+UPDATE usuarios
+SET rol = 'admin', activo = 1
+WHERE correo = 'admin@ejemplo.com';
+```
+
+Después inicia sesión desde `login/login.php`; las cuentas nuevas tienen rol `usuario` y no obtienen acceso administrativo automáticamente. El panel vuelve a comprobar en cada solicitud que la cuenta exista, esté activa y conserve el rol `admin`; la sesión administrativa expira tras 30 minutos de inactividad.
+
+Los comentarios públicos incluyen una valoración de una a cinco estrellas y quedan pendientes hasta que el equipo los publique desde el panel. Al abrir el sitio con una base existente, `conexion.php` crea o actualiza automáticamente las tablas y columnas que requiere la aplicación; no hace falta editar la base de datos a mano.
 
 El formulario público registra una **intención de donación** para que el equipo pueda darle seguimiento; no procesa pagos ni confirma la recepción de dinero o artículos. Al abrir el sitio con la base existente, `conexion.php` añade las columnas de estado y detalle que necesita la gestión administrativa.

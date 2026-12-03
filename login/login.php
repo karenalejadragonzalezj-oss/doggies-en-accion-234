@@ -12,7 +12,7 @@
     <header class="encabezado">
         <div class="logo">🐾 Doggies en Acción 234</div>
         <nav>
-            <a href="index.php">Inicio</a>
+            <a href="../index.php">Inicio</a>
             <a href="registro.php">Crear cuenta</a>
         </nav>
     </header>
@@ -64,7 +64,7 @@
             </p>
 
             <p class="texto-enlace">
-                <a href="index.php" class="enlace">Volver al inicio</a>
+                <a href="../index.php" class="enlace">Volver al inicio</a>
             </p>
 
         </section>

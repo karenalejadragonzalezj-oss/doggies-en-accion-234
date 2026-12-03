@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/adoptar/datos_validacion.php';
+
+$tokenComentario = crearTokenFormulario('comentario-publico');
 
 $totalDisponibles = 0;
 $totalAdoptados = 0;
@@ -12,7 +15,7 @@ try {
 $comentarios = [];
 try {
     $comentarios = $pdo->query(
-        "SELECT nombre_autor, mensaje, creado_en
+        "SELECT nombre_autor, mensaje, valoracion, creado_en
          FROM comentarios
          WHERE aprobado = 1
          ORDER BY creado_en DESC
@@ -65,15 +68,18 @@ require __DIR__ . '/partes/encabezado.php';
             <h2>Comentarios de la comunidad</h2>
 
             <?php if ($mensajeComentario === 'ok'): ?>
-                <p class="aviso aviso--ok" role="status">Gracias. Tu comentario se publicará cuando el comité lo revise.</p>
+                <p class="aviso aviso--ok" role="status">Gracias. Tu comentario se publicará cuando el equipo lo revise.</p>
             <?php elseif ($mensajeComentario === 'error'): ?>
-                <p class="aviso aviso--error" role="alert">No pudimos enviar tu comentario. Revisa que tengas nombre y mensaje (máximo 500 caracteres).</p>
+                <p class="aviso aviso--error" role="alert">No pudimos enviar tu comentario. Revisa tu nombre, mensaje y valoración.</p>
             <?php endif; ?>
 
             <?php if ($comentarios): ?>
                 <div class="comentarios">
                     <?php foreach ($comentarios as $c): ?>
                         <blockquote class="comentario">
+                            <p class="comentario__valoracion" aria-label="<?= (int) $c['valoracion'] ?> de 5 estrellas">
+                                <?= str_repeat('★', (int) $c['valoracion']) . str_repeat('☆', 5 - (int) $c['valoracion']) ?>
+                            </p>
                             <p><?= nl2br(e($c['mensaje'])) ?></p>
                             <footer><?= e($c['nombre_autor']) ?></footer>
                         </blockquote>
@@ -85,8 +91,26 @@ require __DIR__ . '/partes/encabezado.php';
 
             <form class="formulario" action="comentar.php" method="post">
                 <h3>Deja tu comentario</h3>
+                <input type="hidden" name="token_formulario" value="<?= e($tokenComentario) ?>">
+                <div class="campo-honeypot" aria-hidden="true">
+                    <label for="sitio_web_comentario">Deja este campo vacío</label>
+                    <input id="sitio_web_comentario" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+                </div>
                 <label for="nombre_autor">Tu nombre</label>
                 <input id="nombre_autor" name="nombre_autor" type="text" maxlength="80" required autocomplete="name">
+
+                <fieldset class="valoracion-campo">
+                    <legend>Tu valoración</legend>
+                    <div class="valoracion-estrellas">
+                        <?php for ($estrella = 5; $estrella >= 1; $estrella--): ?>
+                            <label title="<?= $estrella ?> <?= $estrella === 1 ? 'estrella' : 'estrellas' ?>">
+                                <input type="radio" name="valoracion" value="<?= $estrella ?>" required>
+                                <span aria-hidden="true">★</span>
+                                <span class="solo-lectura"><?= $estrella ?> <?= $estrella === 1 ? 'estrella' : 'estrellas' ?></span>
+                            </label>
+                        <?php endfor; ?>
+                    </div>
+                </fieldset>
 
                 <label for="mensaje">Mensaje</label>
                 <textarea id="mensaje" name="mensaje" rows="4" maxlength="500" required></textarea>
