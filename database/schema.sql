@@ -41,6 +41,10 @@ CREATE TABLE IF NOT EXISTS solicitudes_adopcion (
 	telefono VARCHAR(20) NOT NULL,
 	perrito VARCHAR(100) NULL,
 	motivo TEXT NOT NULL,
+	grado TINYINT UNSIGNED NULL,
+	grupo VARCHAR(4) NULL,
+	carrera VARCHAR(100) NULL,
+	turno VARCHAR(20) NULL,
 	estado ENUM('Pendiente', 'Aprobada', 'Rechazada')
 		NOT NULL DEFAULT 'Pendiente',
 	creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP

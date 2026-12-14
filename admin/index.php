@@ -333,8 +333,9 @@ if ($autenticado) {
              FROM donaciones ORDER BY creado_en DESC LIMIT 200'
         )->fetchAll(PDO::FETCH_ASSOC);
         $solicitudes = $pdo->query(
-            'SELECT id_solicitud, nombre, correo, telefono, perrito, motivo, estado, creada_en
-             FROM solicitudes_adopcion ORDER BY creado_en DESC LIMIT 200'
+            'SELECT id_solicitud, nombre, correo, telefono, perrito, motivo,
+                    grado, grupo, carrera, turno, estado, creada_en
+             FROM solicitudes_adopcion ORDER BY creada_en DESC LIMIT 200'
         )->fetchAll(PDO::FETCH_ASSOC);
         $usuarios = $pdo->query(
             'SELECT id_usuario, nombre, correo, rol, activo, creado_en
@@ -469,6 +470,11 @@ $opcionesTamano = ['', 'Pequeño', 'Mediano', 'Grande'];
             <?php foreach ($solicitudes as $solicitud): ?>
                 <details class="admin-card">
                     <summary><?= adminE($solicitud['nombre']) ?> · <?= adminE($solicitud['perrito'] ?: 'Sin perrito especificado') ?> · <?= adminE($solicitud['estado']) ?></summary>
+                    <p>Correo: <?= adminE($solicitud['correo']) ?> · Teléfono: <?= adminE($solicitud['telefono']) ?></p>
+                    <?php if ($solicitud['grado'] !== null): ?>
+                        <p>Grado y grupo: <?= (int) $solicitud['grado'] ?>° <?= adminE($solicitud['grupo']) ?> · Carrera: <?= adminE($solicitud['carrera']) ?> · Turno: <?= adminE($solicitud['turno']) ?></p>
+                    <?php endif; ?>
+                    <p>Motivo: <?= nl2br(adminE($solicitud['motivo'])) ?></p>
                     <form method="post" class="admin-fields">
                         <input type="hidden" name="csrf_token" value="<?= adminE($csrf) ?>">
                         <input type="hidden" name="accion" value="guardar_solicitud">

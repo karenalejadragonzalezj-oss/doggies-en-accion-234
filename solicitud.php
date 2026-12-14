@@ -125,7 +125,12 @@ $tokenFormulario = crearTokenFormulario('solicitud-escolar');
         id="correo"
         name="correo"
         placeholder="ejemplo@correo.com"
+                        maxlength="150"
+                        autocomplete="email"
+                        value="<?= htmlspecialchars($valores['correo'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                        <?= isset($errores['correo']) ? 'aria-invalid="true" aria-describedby="correo-error"' : '' ?>
         required>
+    <?php if (isset($errores['correo'])): ?><small class="error-campo" id="correo-error"><?= htmlspecialchars($errores['correo'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?>
 </div>
 
 <div class="campo-solicitud">
@@ -134,7 +139,11 @@ $tokenFormulario = crearTokenFormulario('solicitud-escolar');
         type="text"
         id="perrito"
         name="perrito"
-        placeholder="Ejemplo: Pinto">
+        placeholder="Ejemplo: Pinto"
+        maxlength="100"
+        value="<?= htmlspecialchars($valores['perrito'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+        <?= isset($errores['perrito']) ? 'aria-invalid="true" aria-describedby="perrito-error"' : '' ?>>
+    <?php if (isset($errores['perrito'])): ?><small class="error-campo" id="perrito-error"><?= htmlspecialchars($errores['perrito'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?>
 </div>
 
 <div class="campo-solicitud">
@@ -143,7 +152,12 @@ $tokenFormulario = crearTokenFormulario('solicitud-escolar');
         id="motivo"
         name="motivo"
         rows="4"
-        required></textarea>
+        minlength="10"
+        maxlength="1000"
+        data-validar-texto-personal
+        <?= isset($errores['motivo']) ? 'aria-invalid="true" aria-describedby="motivo-error"' : '' ?>
+        required><?= htmlspecialchars($valores['motivo'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+    <?php if (isset($errores['motivo'])): ?><small class="error-campo" id="motivo-error"><?= htmlspecialchars($errores['motivo'], ENT_QUOTES, 'UTF-8') ?></small><?php endif; ?>
 </div>
                 <button class="boton boton-enviar-solicitud" type="submit">
                     Enviar solicitud 🐾

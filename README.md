@@ -40,3 +40,5 @@ El formulario público registra una **intención de donación** para que el equi
 El proyecto incluye un `Dockerfile` para ejecutar PHP con Apache y PDO MySQL, y un `render.yaml` como punto de partida para crear el servicio web. Antes de desplegar, se necesita una base MySQL externa accesible desde Render. Crea la base en ese proveedor, importa `database/schema.sql` dentro de ella y configura en Render las variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`. No publiques esas credenciales en GitHub. Las tablas deben estar importadas antes de iniciar la aplicación en producción.
 
 Las fotos actuales son archivos incluidos en `img/` o rutas guardadas en la base de datos; este proyecto no tiene carga de fotos desde el panel. Si luego se agrega esa función, se necesitará almacenamiento persistente externo para los archivos.
+
+Para bases creadas antes de agregar los datos escolares al formulario de adopción, ejecuta una sola vez `database/actualizar_solicitudes_adopcion_escolares.sql` en la base seleccionada. Las instalaciones nuevas pueden importar `database/schema.sql` actualizado.
