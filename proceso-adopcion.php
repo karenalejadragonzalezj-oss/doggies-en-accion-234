@@ -1,4 +1,3 @@
-/*Proceso-adopcion.php*/
 <!DOCTYPE html>
 <html lang="es">
 <head>
