@@ -1,13 +1,15 @@
 <?php
-$host = 'localhost';
-$baseDatos = 'doggies234';
-$usuario = 'root';
-$contrasena = '';
+$entorno = strtolower((string) (getenv('APP_ENV') ?: 'development'));
+$host = (string) (getenv('DB_HOST') ?: 'localhost');
+$baseDatos = (string) (getenv('DB_NAME') ?: 'doggies234');
+$usuario = (string) (getenv('DB_USER') ?: 'root');
+$contrasena = (string) (getenv('DB_PASSWORD') ?: '');
+$puerto = (string) (getenv('DB_PORT') ?: '3306');
 
-function crearBaseYTablasSiFaltan(string $host, string $usuario, string $contrasena, string $baseDatos): void
+function crearBaseYTablasSiFaltan(string $host, string $usuario, string $contrasena, string $baseDatos, string $puerto): void
 {
     $conexionInicial = new PDO(
-        "mysql:host=$host;charset=utf8mb4",
+        "mysql:host=$host;port=$puerto;charset=utf8mb4",
         $usuario,
         $contrasena,
         [
@@ -224,10 +226,21 @@ SQL;
 }
 
 try {
-    crearBaseYTablasSiFaltan($host, $usuario, $contrasena, $baseDatos);
+    if (!preg_match('/^[a-zA-Z0-9_]+$/', $baseDatos)) {
+        throw new RuntimeException('El nombre de la base de datos configurado no es válido.');
+    }
+    if (!ctype_digit($puerto) || (int) $puerto < 1 || (int) $puerto > 65535) {
+        throw new RuntimeException('El puerto de la base de datos configurado no es válido.');
+    }
+
+    // En desarrollo se conserva la creación automática usada por XAMPP.
+    // En producción, el esquema se importa una sola vez desde database/schema.sql.
+    if ($entorno !== 'production') {
+        crearBaseYTablasSiFaltan($host, $usuario, $contrasena, $baseDatos, $puerto);
+    }
 
     $pdo = new PDO(
-        "mysql:host=$host;dbname=$baseDatos;charset=utf8mb4",
+        "mysql:host=$host;port=$puerto;dbname=$baseDatos;charset=utf8mb4",
         $usuario,
         $contrasena,
         [
@@ -235,7 +248,7 @@ try {
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]
     );
-} catch (PDOException $error) {
+} catch (Throwable $error) {
     error_log($error->getMessage());
-    exit('No se pudo conectar con la base de datos. Revisa que MySQL esté iniciado y que el nombre de la base sea correcto y aja.');
+    exit('No se pudo conectar con la base de datos. Revisa la configuración y que MySQL esté disponible.');
 }
