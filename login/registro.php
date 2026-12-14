@@ -92,144 +92,157 @@ $tokenFormulario = crearTokenFormulario('registro-cuenta');
 
     <title>Crear cuenta | Doggies en Acción 234</title>
 
-    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=11">
     <script src="../js/validaciones-formularios.js" defer></script>
 </head>
 
-<body>
+<body class="auth-page">
 
-    <main class="formulario-registro">
+    <main class="auth-layout">
+        <section class="auth-marca" aria-label="Doggies en Acción 234">
+            <a class="auth-marca__logo" href="../index.php">
+                <img src="../img/logo.jpg" alt="Doggies en Acción 234">
+            </a>
+            <p class="auth-marca__kicker">Proyecto Huellitas de Luz</p>
+            <h1>Únete a nuestra comunidad</h1>
+            <p>Crea una cuenta para apoyar, adoptar o colaborar con los perritos del CBTis 234.</p>
+        </section>
 
-        <span class="icono-perro" aria-hidden="true">🐶</span>
+        <section class="auth-panel">
+            <div class="auth-panel__contenido formulario-registro">
 
-        <h1>Crear cuenta</h1>
+                <span class="icono-perro" aria-hidden="true">🐶</span>
 
-        <p class="subtitulo">
-            ¡Un nuevo amigo puede estar esperándote!
-            Únete a Doggies en Acción 234.
-        </p>
+                <h1>Crear cuenta</h1>
 
-        <form method="post" action="registro.php" data-validacion>
-            <input type="hidden" name="token_formulario" value="<?= htmlspecialchars($tokenFormulario, ENT_QUOTES, 'UTF-8') ?>">
+                <p class="subtitulo">
+                    ¡Un nuevo amigo puede estar esperándote!
+                    Únete a Doggies en Acción 234.
+                </p>
 
-            <label for="nombre">
-                Nombre completo
-            </label>
+                <form method="post" action="registro.php" data-validacion>
+                    <input type="hidden" name="token_formulario" value="<?= htmlspecialchars($tokenFormulario, ENT_QUOTES, 'UTF-8') ?>">
 
-            <input
-                id="nombre"
-                type="text"
-                name="nombre"
-                placeholder="Escribe tu nombre"
-                autocomplete="name"
-                minlength="2"
-                maxlength="100"
-                data-validar-nombre
-                value="<?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?>"
-                <?= isset($errores['nombre']) ? 'aria-invalid="true" aria-describedby="nombre-error"' : '' ?>
-                required
-            >
-            <?php if (isset($errores['nombre'])): ?>
-                <small class="error-campo" id="nombre-error"><?= htmlspecialchars($errores['nombre'], ENT_QUOTES, 'UTF-8') ?></small>
-            <?php endif; ?>
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
 
-            <label for="correo">
-                Correo electrónico
-            </label>
+                    <input
+                        id="nombre"
+                        type="text"
+                        name="nombre"
+                        placeholder="Escribe tu nombre"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="100"
+                        data-validar-nombre
+                        value="<?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?>"
+                        <?= isset($errores['nombre']) ? 'aria-invalid="true" aria-describedby="nombre-error"' : '' ?>
+                        required
+                    >
+                    <?php if (isset($errores['nombre'])): ?>
+                        <small class="error-campo" id="nombre-error"><?= htmlspecialchars($errores['nombre'], ENT_QUOTES, 'UTF-8') ?></small>
+                    <?php endif; ?>
 
-            <input
-                id="correo"
-                type="email"
-                name="correo"
-                placeholder="ejemplo@correo.com"
-                autocomplete="email"
-                maxlength="150"
-                value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>"
-                <?= isset($errores['correo']) ? 'aria-invalid="true" aria-describedby="correo-error"' : '' ?>
-                required
-            >
-            <?php if (isset($errores['correo'])): ?>
-                <small class="error-campo" id="correo-error"><?= htmlspecialchars($errores['correo'], ENT_QUOTES, 'UTF-8') ?></small>
-            <?php endif; ?>
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
 
-            <label for="contrasena">
-                Contraseña
-            </label>
+                    <input
+                        id="correo"
+                        type="email"
+                        name="correo"
+                        placeholder="ejemplo@correo.com"
+                        autocomplete="email"
+                        maxlength="150"
+                        value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>"
+                        <?= isset($errores['correo']) ? 'aria-invalid="true" aria-describedby="correo-error"' : '' ?>
+                        required
+                    >
+                    <?php if (isset($errores['correo'])): ?>
+                        <small class="error-campo" id="correo-error"><?= htmlspecialchars($errores['correo'], ENT_QUOTES, 'UTF-8') ?></small>
+                    <?php endif; ?>
 
-            <input
-                id="contrasena"
-                type="password"
-                name="contrasena"
-                placeholder="Crea una contraseña segura"
-                autocomplete="new-password"
-                pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
-                title="Usa al menos 8 caracteres, una mayúscula, un número y un símbolo especial."
-                minlength="8"
-                maxlength="72"
-                <?= isset($errores['contrasena']) ? 'aria-invalid="true" aria-describedby="contrasena-error"' : '' ?>
-                required
-            >
-            <?php if (isset($errores['contrasena'])): ?>
-                <small class="error-campo" id="contrasena-error"><?= htmlspecialchars($errores['contrasena'], ENT_QUOTES, 'UTF-8') ?></small>
-            <?php endif; ?>
+                    <label for="contrasena">
+                        Contraseña
+                    </label>
 
-            <small>
-                Mínimo 8 caracteres, una mayúscula, un número y un símbolo.
-            </small>
+                    <input
+                        id="contrasena"
+                        type="password"
+                        name="contrasena"
+                        placeholder="Crea una contraseña segura"
+                        autocomplete="new-password"
+                        pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                        title="Usa al menos 8 caracteres, una mayúscula, un número y un símbolo especial."
+                        minlength="8"
+                        maxlength="72"
+                        <?= isset($errores['contrasena']) ? 'aria-invalid="true" aria-describedby="contrasena-error"' : '' ?>
+                        required
+                    >
+                    <?php if (isset($errores['contrasena'])): ?>
+                        <small class="error-campo" id="contrasena-error"><?= htmlspecialchars($errores['contrasena'], ENT_QUOTES, 'UTF-8') ?></small>
+                    <?php endif; ?>
 
-            <label for="confirmacion">
-                Confirmar contraseña
-            </label>
+                    <small>
+                        Mínimo 8 caracteres, una mayúscula, un número y un símbolo.
+                    </small>
 
-            <input
-                id="confirmacion"
-                type="password"
-                name="confirmacion"
-                placeholder="Escribe nuevamente tu contraseña"
-                autocomplete="new-password"
-                minlength="8"
-                maxlength="72"
-                data-match="#contrasena"
-                <?= isset($errores['confirmacion']) ? 'aria-invalid="true" aria-describedby="confirmacion-error"' : '' ?>
-                required
-            >
-            <?php if (isset($errores['confirmacion'])): ?>
-                <small class="error-campo" id="confirmacion-error"><?= htmlspecialchars($errores['confirmacion'], ENT_QUOTES, 'UTF-8') ?></small>
-            <?php endif; ?>
+                    <label for="confirmacion">
+                        Confirmar contraseña
+                    </label>
 
-            <div class="campo-honeypot" aria-hidden="true">
-                <label for="sitio_web">Deja este campo vacío</label>
-                <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+                    <input
+                        id="confirmacion"
+                        type="password"
+                        name="confirmacion"
+                        placeholder="Escribe nuevamente tu contraseña"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="72"
+                        data-match="#contrasena"
+                        <?= isset($errores['confirmacion']) ? 'aria-invalid="true" aria-describedby="confirmacion-error"' : '' ?>
+                        required
+                    >
+                    <?php if (isset($errores['confirmacion'])): ?>
+                        <small class="error-campo" id="confirmacion-error"><?= htmlspecialchars($errores['confirmacion'], ENT_QUOTES, 'UTF-8') ?></small>
+                    <?php endif; ?>
+
+                    <div class="campo-honeypot" aria-hidden="true">
+                        <label for="sitio_web">Deja este campo vacío</label>
+                        <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+                    <button class="boton" type="submit">
+                        Crear mi cuenta
+                    </button>
+
+                </form>
+
+                <?php if ($mensaje !== ''): ?>
+                    <p
+                        class="mensaje"
+                        role="<?= $registroExitoso ? 'status' : 'alert' ?>"
+                        aria-live="polite"
+                    >
+                        <?= htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') ?>
+                    </p>
+                <?php endif; ?>
+
+                <p class="texto-enlace">
+                    ¿Ya tienes una cuenta?
+                    <a class="enlace" href="login.php">
+                        Inicia sesión
+                    </a>
+                </p>
+
+                <p class="texto-enlace">
+                    <a class="enlace" href="../index.php">
+                        ← Volver al inicio
+                    </a>
+                </p>
+
             </div>
-            <button class="boton" type="submit">
-                Crear mi cuenta
-            </button>
-
-        </form>
-
-        <?php if ($mensaje !== ''): ?>
-            <p
-                class="mensaje"
-                role="<?= $registroExitoso ? 'status' : 'alert' ?>"
-                aria-live="polite"
-            >
-                <?= htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') ?>
-            </p>
-        <?php endif; ?>
-
-        <p class="texto-enlace">
-            ¿Ya tienes una cuenta?
-            <a class="enlace" href="login.php">
-                Inicia sesión
-            </a>
-        </p>
-
-        <p class="texto-enlace">
-            <a class="enlace" href="../index.php">
-                ← Volver al inicio
-            </a>
-        </p>
-
+        </section>
     </main>
 
 </body>

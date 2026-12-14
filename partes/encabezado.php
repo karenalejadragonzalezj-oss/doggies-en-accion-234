@@ -1,4 +1,8 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 if (!function_exists('e')) {
     function e($valor): string
     {
@@ -76,7 +80,13 @@ foreach ($menu as $nombreGrupo => $opciones) {
                 <span>Doggies en Acción 234</span>
             </a>
             <div class="encabezado-acciones">
-                <a class="inicio-sesion" href="<?= e($rutaBase) ?>login/login.php" aria-label="Iniciar sesión" title="Iniciar sesión">
+                <?php
+                $rutaCuenta = isset($_SESSION['usuario_id'])
+                    ? (($_SESSION['usuario_rol'] ?? '') === 'admin' ? $rutaBase . 'admin/index.php' : $rutaBase . 'login/dashboard.php')
+                    : $rutaBase . 'login/login.php';
+                $textoCuenta = isset($_SESSION['usuario_id']) ? 'Abrir mi cuenta' : 'Iniciar sesión';
+                ?>
+                <a class="inicio-sesion" href="<?= e($rutaCuenta) ?>" aria-label="<?= e($textoCuenta) ?>" title="<?= e($textoCuenta) ?>">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="8" r="3.5"></circle>
                         <path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path>

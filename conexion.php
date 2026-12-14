@@ -137,6 +137,46 @@ SQL;
         ->query('SHOW COLUMNS FROM donaciones')
         ->fetchAll(PDO::FETCH_COLUMN, 0);
 
+    if (!in_array('nombre', $columnasDonaciones, true)) {
+        $conexionInicial->exec('ALTER TABLE donaciones ADD nombre VARCHAR(100) NULL AFTER id_donacion');
+    }
+
+    if (!in_array('apellido', $columnasDonaciones, true)) {
+        $conexionInicial->exec('ALTER TABLE donaciones ADD apellido VARCHAR(150) NOT NULL DEFAULT "" AFTER nombre');
+    }
+
+    if (!in_array('Tipo_donacion', $columnasDonaciones, true)) {
+        $conexionInicial->exec(
+            "ALTER TABLE donaciones
+             ADD Tipo_donacion ENUM('Apoyo economico', 'Insumos')
+             NOT NULL DEFAULT 'Insumos' AFTER apellido"
+        );
+        if (in_array('tipo', $columnasDonaciones, true)) {
+            $conexionInicial->exec(
+                "UPDATE donaciones SET Tipo_donacion =
+                 CASE WHEN tipo = 'Voluntariado' THEN 'Insumos'
+                      ELSE 'Insumos' END"
+            );
+            $conexionInicial->exec(
+                "UPDATE donaciones SET Tipo_donacion = 'Apoyo economico'
+                 WHERE tipo IN ('Otro') AND detalle LIKE '%efectivo%'"
+            );
+        }
+    }
+
+    if (in_array('donante', $columnasDonaciones, true)) {
+        $conexionInicial->exec(
+            "UPDATE donaciones
+             SET nombre = CASE WHEN nombre IS NULL OR nombre = ''
+                               THEN COALESCE(donante, 'Donante') ELSE nombre END,
+                 apellido = COALESCE(NULLIF(apellido, ''), '')"
+        );
+    }
+
+    $columnasDonaciones = $conexionInicial
+        ->query('SHOW COLUMNS FROM donaciones')
+        ->fetchAll(PDO::FETCH_COLUMN, 0);
+
     if (!in_array('detalle', $columnasDonaciones, true)) {
         $conexionInicial->exec('ALTER TABLE donaciones ADD detalle VARCHAR(150) NULL');
     }
@@ -147,6 +187,39 @@ SQL;
              ADD estado ENUM('Pendiente', 'Recibida', 'Cancelada')
              NOT NULL DEFAULT 'Pendiente'"
         );
+    }
+
+    $columnasSolicitudes = $conexionInicial
+        ->query('SHOW COLUMNS FROM solicitudes_adopcion')
+        ->fetchAll(PDO::FETCH_COLUMN, 0);
+
+    if (!in_array('nombre', $columnasSolicitudes, true)) {
+        $conexionInicial->exec("ALTER TABLE solicitudes_adopcion ADD nombre VARCHAR(100) NOT NULL DEFAULT 'Usuario' AFTER id_solicitud");
+    }
+    if (!in_array('correo', $columnasSolicitudes, true)) {
+        $conexionInicial->exec("ALTER TABLE solicitudes_adopcion ADD correo VARCHAR(150) NOT NULL DEFAULT 'sin-correo@example.com' AFTER nombre");
+    }
+    if (!in_array('telefono', $columnasSolicitudes, true)) {
+        $conexionInicial->exec("ALTER TABLE solicitudes_adopcion ADD telefono VARCHAR(20) NOT NULL DEFAULT '' AFTER correo");
+    }
+    if (!in_array('perrito', $columnasSolicitudes, true)) {
+        $conexionInicial->exec('ALTER TABLE solicitudes_adopcion ADD perrito VARCHAR(100) NULL AFTER telefono');
+    }
+    if (!in_array('creada_en', $columnasSolicitudes, true)) {
+        if (in_array('creado_en', $columnasSolicitudes, true)) {
+            $conexionInicial->exec('ALTER TABLE solicitudes_adopcion ADD creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER estado');
+            $conexionInicial->exec('UPDATE solicitudes_adopcion SET creada_en = creado_en');
+        } else {
+            $conexionInicial->exec('ALTER TABLE solicitudes_adopcion ADD creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER estado');
+        }
+    }
+
+    $estadoSolicitudes = $conexionInicial
+        ->query("SHOW COLUMNS FROM solicitudes_adopcion WHERE Field = 'estado'")
+        ->fetch(PDO::FETCH_ASSOC);
+    if ($estadoSolicitudes && strpos((string) $estadoSolicitudes['Type'], 'En revisión') !== false) {
+        $conexionInicial->exec("UPDATE solicitudes_adopcion SET estado = 'Pendiente' WHERE estado = 'En revisión'");
+        $conexionInicial->exec("ALTER TABLE solicitudes_adopcion MODIFY estado ENUM('Pendiente', 'Aprobada', 'Rechazada') NOT NULL DEFAULT 'Pendiente'");
     }
 }
 

@@ -96,7 +96,7 @@ try {
         $_SESSION['usuario_correo'] = (string) $usuario['correo'];
         $_SESSION['usuario_rol'] = strtolower((string) $usuario['rol']);
 
-        header('Location: ' . ($_SESSION['usuario_rol'] === 'admin' ? '../admin/index.php' : 'dashboard.php'));
+        header('Location: ' . ($_SESSION['usuario_rol'] === 'admin' ? '../admin/index.php' : '../index.php'));
         exit();
     }
 

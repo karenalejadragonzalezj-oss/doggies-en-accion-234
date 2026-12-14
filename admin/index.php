@@ -254,120 +254,54 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     adminRedirigir('donativos');
                 }
 
-                if ($accion === 'guardar_comentario') {
-                    $id = adminCampo($_POST, 'id_comentario');
-                    $nombre = adminCampo($_POST, 'nombre_autor');
-                    $texto = adminCampo($_POST, 'mensaje');
-                    $valoracionTexto = adminCampo($_POST, 'valoracion');
-                    $aprobadoTexto = adminCampo($_POST, 'aprobado');
+                if ($accion === 'guardar_usuario') {
+                    $id = adminCampo($_POST, 'id_usuario');
+                    $rol = adminCampo($_POST, 'rol');
+                    $activo = adminCampo($_POST, 'activo');
 
                     if (
                         !ctype_digit($id)
                         || (int) $id < 1
-                        || !adminLongitudValida($nombre, 1, 80)
-                        || !adminLongitudValida($texto, 1, 500)
-                        || !in_array($valoracionTexto, ['1', '2', '3', '4', '5'], true)
-                        || !in_array($aprobadoTexto, ['0', '1'], true)
+                        || !in_array($rol, ['usuario', 'voluntario', 'admin'], true)
+                        || !in_array($activo, ['0', '1'], true)
                     ) {
-                        throw new InvalidArgumentException('Revisa los datos del comentario.');
+                        throw new InvalidArgumentException('Revisa los datos de la cuenta seleccionada.');
+                    }
+
+                    $idUsuario = (int) $id;
+                    if ($idUsuario === (int) $_SESSION['usuario_id'] && ($rol !== 'admin' || $activo !== '1')) {
+                        throw new InvalidArgumentException('No puedes desactivar tu propia cuenta ni cambiarte el rol mientras estás conectado.');
+                    }
+
+                    $cantidadAdmins = (int) $pdo->query(
+                        "SELECT COUNT(*) FROM usuarios WHERE rol = 'admin' AND activo = 1"
+                    )->fetchColumn();
+
+                    $consultaActual = $pdo->prepare('SELECT rol, activo FROM usuarios WHERE id_usuario = :id');
+                    $consultaActual->execute([':id' => $idUsuario]);
+                    $usuarioActual = $consultaActual->fetch(PDO::FETCH_ASSOC);
+
+                    if (
+                        $usuarioActual
+                        && strtolower((string) $usuarioActual['rol']) === 'admin'
+                        && (int) $usuarioActual['activo'] === 1
+                        && ($rol !== 'admin' || $activo === '0')
+                        && $cantidadAdmins <= 1
+                    ) {
+                        throw new InvalidArgumentException('Debe existir al menos un administrador activo.');
                     }
 
                     $consulta = $pdo->prepare(
-                        'UPDATE comentarios
-                         SET nombre_autor = :nombre, mensaje = :mensaje,
-                             valoracion = :valoracion, aprobado = :aprobado
-                         WHERE id_comentario = :id'
+                        'UPDATE usuarios SET rol = :rol, activo = :activo WHERE id_usuario = :id'
                     );
                     $consulta->execute([
-                        ':nombre' => $nombre,
-                        ':mensaje' => $texto,
-                        ':valoracion' => (int) $valoracionTexto,
-                        ':aprobado' => (int) $aprobadoTexto,
-                        ':id' => (int) $id,
+                        ':rol' => $rol,
+                        ':activo' => (int) $activo,
+                        ':id' => $idUsuario,
                     ]);
-                    $_SESSION['admin_flash'] = 'Comentario actualizado.';
-                    adminRedirigir('comentarios');
+                    $_SESSION['admin_flash'] = 'Rol y estado de la cuenta actualizados.';
+                    adminRedirigir('usuarios');
                 }
-
-                if ($accion === 'eliminar_comentario') {
-                    $id = adminCampo($_POST, 'id_comentario');
-                    if (!ctype_digit($id) || (int) $id < 1) {
-                        throw new InvalidArgumentException('El identificador del comentario no es válido.');
-                    }
-                    $consulta = $pdo->prepare('DELETE FROM comentarios WHERE id_comentario = :id');
-                    $consulta->execute([':id' => (int) $id]);
-                    $_SESSION['admin_flash'] = 'Comentario eliminado.';
-                    adminRedirigir('comentarios');
-                }
-
-                if ($accion === 'guardar_solicitud') {
-                    $id = adminCampo($_POST, 'id_solicitud');
-                    $nombre = adminCampo($_POST, 'nombre');
-                    $correo = adminCampo($_POST, 'correo');
-                    $telefono = adminCampo($_POST, 'telefono');
-                    $perrito = adminCampo($_POST, 'perrito');
-                    $motivo = adminCampo($_POST, 'motivo');
-                    $estado = adminCampo($_POST, 'estado');
-
-                    if (
-                        !validarNombre($nombre)
-                        || !validarCorreo($correo)
-                        || strlen($correo) > 150
-                        || !validarTelefono($telefono)
-                        || ($perrito !== '' && (!adminLongitudValida($perrito, 1, 100) || contieneSpam($perrito)))
-                        || !validarTextoPersonal($motivo)
-                        || !in_array($estado, ['Pendiente', 'Aprobada', 'Rechazada'], true)
-                    ) {
-                        throw new InvalidArgumentException('Revisa los datos de la solicitud; algunos valores no son válidos.');
-                    }
-
-                    $datos = [
-                        ':nombre' => $nombre,
-                        ':correo' => $correo,
-                        ':telefono' => $telefono,
-                        ':perrito' => $perrito !== '' ? $perrito : null,
-                        ':motivo' => $motivo,
-                        ':estado' => $estado,
-                    ];
-
-                    if ($id === '') {
-                        $consulta = $pdo->prepare(
-                            'INSERT INTO solicitudes_adopcion
-                                (nombre, correo, telefono, perrito, motivo, estado)
-                             VALUES
-                                (:nombre, :correo, :telefono, :perrito, :motivo, :estado)'
-                        );
-                        $consulta->execute($datos);
-                        $_SESSION['admin_flash'] = 'Solicitud registrada.';
-                    } else {
-                        if (!ctype_digit($id) || (int) $id < 1) {
-                            throw new InvalidArgumentException('El identificador de la solicitud no es válido.');
-                        }
-                        $datos[':id_solicitud'] = (int) $id;
-                        $consulta = $pdo->prepare(
-                            'UPDATE solicitudes_adopcion SET
-                                nombre = :nombre, correo = :correo, telefono = :telefono,
-                                perrito = :perrito, motivo = :motivo, estado = :estado
-                             WHERE id_solicitud = :id_solicitud'
-                        );
-                        $consulta->execute($datos);
-                        $_SESSION['admin_flash'] = 'Solicitud actualizada.';
-                    }
-                    adminRedirigir('solicitudes');
-                }
-
-                if ($accion === 'eliminar_solicitud') {
-                    $id = adminCampo($_POST, 'id_solicitud');
-                    if (!ctype_digit($id) || (int) $id < 1) {
-                        throw new InvalidArgumentException('El identificador de la solicitud no es válido.');
-                    }
-                    $consulta = $pdo->prepare('DELETE FROM solicitudes_adopcion WHERE id_solicitud = :id');
-                    $consulta->execute([':id' => (int) $id]);
-                    $_SESSION['admin_flash'] = 'Solicitud eliminada.';
-                    adminRedirigir('solicitudes');
-                }
-
-                throw new InvalidArgumentException('La acción solicitada no es válida.');
             } catch (InvalidArgumentException $error) {
                 $mensaje = $error->getMessage();
             } catch (PDOException $error) {
@@ -385,6 +319,7 @@ $perros = [];
 $donaciones = [];
 $solicitudes = [];
 $comentarios = [];
+$usuarios = [];
 $errorComentarios = '';
 if ($autenticado) {
     try {
@@ -399,7 +334,11 @@ if ($autenticado) {
         )->fetchAll(PDO::FETCH_ASSOC);
         $solicitudes = $pdo->query(
             'SELECT id_solicitud, nombre, correo, telefono, perrito, motivo, estado, creada_en
-             FROM solicitudes_adopcion ORDER BY creada_en DESC LIMIT 200'
+             FROM solicitudes_adopcion ORDER BY creado_en DESC LIMIT 200'
+        )->fetchAll(PDO::FETCH_ASSOC);
+        $usuarios = $pdo->query(
+            'SELECT id_usuario, nombre, correo, rol, activo, creado_en
+             FROM usuarios ORDER BY creado_en DESC LIMIT 300'
         )->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $error) {
         error_log($error->getMessage());
@@ -457,9 +396,18 @@ $opcionesTamano = ['', 'Pequeño', 'Mediano', 'Grande'];
         </section>
     <?php else: ?>
         <section class="admin-intro">
-            <p class="eyebrow">Panel privado</p>
-            <h1>Gestión de Doggies en Acción 234</h1>
-            <p>Sesión de <?= adminE($_SESSION['usuario_nombre'] ?? 'administrador') ?>. Los cambios se guardan en la base de datos.</p>
+            <div class="intro-copy">
+                <p class="eyebrow">Panel privado</p>
+                <h1>Gestión de Doggies en Acción 234</h1>
+                <p>Sesión de <?= adminE($_SESSION['usuario_nombre'] ?? 'administrador') ?>. Los cambios se guardan en la base de datos.</p>
+            </div>
+            <div class="admin-stats" aria-label="Resumen del sistema">
+                <article><strong><?= count($perros) ?></strong><span>Perritos</span></article>
+                <article><strong><?= count($solicitudes) ?></strong><span>Solicitudes</span></article>
+                <article><strong><?= count($comentarios) ?></strong><span>Comentarios</span></article>
+                <article><strong><?= count($donaciones) ?></strong><span>Donativos</span></article>
+                <article><strong><?= count($usuarios) ?></strong><span>Usuarios</span></article>
+            </div>
         </section>
 
         <?php if ($mensaje !== ''): ?><p class="notice" role="status"><?= adminE($mensaje) ?></p><?php endif; ?>
@@ -469,6 +417,7 @@ $opcionesTamano = ['', 'Pequeño', 'Mediano', 'Grande'];
             <a href="#solicitudes">Solicitudes de adopción</a>
             <a href="#comentarios">Comentarios</a>
             <a href="#donativos">Donativos</a>
+            <a href="#usuarios">Usuarios</a>
         </nav>
 
         <section class="admin-section" id="perros">
@@ -611,6 +560,23 @@ $opcionesTamano = ['', 'Pequeño', 'Mediano', 'Grande'];
                         <input type="hidden" name="accion" value="eliminar_donativo">
                         <input type="hidden" name="id_donacion" value="<?= (int) $donativo['id_donacion'] ?>">
                         <button class="button button--danger" type="submit">Eliminar donativo</button>
+                    </form>
+                </details>
+            <?php endforeach; ?>
+        </section>
+
+        <section class="admin-section" id="usuarios">
+            <h2>Usuarios (<?= count($usuarios) ?>)</h2>
+            <?php if ($usuarios === []): ?><p>No hay usuarios registrados.</p><?php endif; ?>
+            <?php foreach ($usuarios as $usuario): ?>
+                <details class="admin-card">
+                    <summary><?= adminE($usuario['nombre']) ?> · <?= adminE($usuario['correo']) ?> · <?= adminE($usuario['rol']) ?> · <?= (int) $usuario['activo'] === 1 ? 'Activa' : 'Inactiva' ?></summary>
+                    <form method="post" class="admin-fields">
+                        <input type="hidden" name="csrf_token" value="<?= adminE($csrf) ?>">
+                        <input type="hidden" name="accion" value="guardar_usuario">
+                        <input type="hidden" name="id_usuario" value="<?= (int) $usuario['id_usuario'] ?>">
+                        <?php require __DIR__ . '/usuario_campos.php'; ?>
+                        <button class="button" type="submit">Guardar cambios</button>
                     </form>
                 </details>
             <?php endforeach; ?>
