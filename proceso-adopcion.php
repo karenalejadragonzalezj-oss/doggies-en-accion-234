@@ -4,21 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proceso de adopción | Doggies en Acción 234</title>
-    <link rel="stylesheet" href="css/estilos.css?v=12">
+    <link rel="stylesheet" href="css/estilos.css?v=13">
 </head>
 
 <body>
 
-<header class="encabezado">
-    <a class="logo" href="index.php">
-        🐾 Doggies en Acción 234
-    </a>
+<header class="encabezado encabezado--proceso">
+    <div class="encabezado-proceso__interior">
+        <a class="logo" href="index.php">
+            <span class="logo__marca" aria-hidden="true">🐾</span>
+            <span>Doggies en Acción 234</span>
+        </a>
 
-    <nav>
-        <a href="index.php">Inicio</a>
-        <a href="index.php#perritos">Perritos</a>
-        <a href="index.php#donar">Donar</a>
-    </nav>
+        <nav aria-label="Navegación principal">
+            <a href="index.php">Inicio</a>
+            <a href="index.php#perritos">Perritos</a>
+            <a href="index.php#donar">Donar</a>
+        </nav>
+    </div>
 </header>
 
 <main>
